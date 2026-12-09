@@ -27,7 +27,7 @@
    - `lab` (optional) links the learn card to a Brain Lab page.
    ===================================================================== */
 window.COGNEURDLE = {
-  version: 6,
+  version: 7,
   epoch: '2026-09-04',            // date of CogNeurdle #1 (local time)
   units: {
     L1: { name: 'Lecture 1 · Intro & neuroanatomy', short: 'Anatomy',   released: true },
@@ -40,6 +40,9 @@ window.COGNEURDLE = {
     L8: { name: 'Lecture 8 · High-level perception', short: 'Perception', released: true, dailyFrom: '2026-10-20' },
     L9: { name: 'Lecture 9 · Brain stimulation',    short: 'Brain stim', released: true, dailyFrom: '2026-10-20' },
     L10: { name: 'Lecture 10 · Aging',              short: 'Aging',     released: true, dailyFrom: '2026-11-02' },
+    L11: { name: 'Lecture 11 · Neuroeconomics', short: 'Decisions', released: true, dailyFrom: '2026-12-10' },
+    L12: { name: 'Lecture 12 · Consciousness', short: 'Awareness', released: true, dailyFrom: '2026-12-10' },
+    L14: { name: 'Lecture 14 · Sleep & dreams', short: 'Sleep', released: true, dailyFrom: '2026-12-10' },
   },
   categories: {
     history:     'People & history',
@@ -55,6 +58,9 @@ window.COGNEURDLE = {
     vision:      'Vision & perception',
     connectivity:'Connectivity & networks',
     aging:       'Aging & dementia',
+    decision:    'Decisions & reward',
+    consciousness: 'Consciousness & sleep',
+    drugs:       'Drugs & medications',
   },
   terms: [
   /* ---------------------------- LECTURE 1 ---------------------------- */
@@ -2651,6 +2657,918 @@ window.COGNEURDLE = {
       'Lower FA in the genu is a subtle change in normal-looking white matter; these are visible patches of damage.',
       'Bright spots in the white matter on certain MRI scans of older adults, usually reflecting small-vessel disease.'],
     learn:'Areas of abnormal brightness in cerebral white matter on T2-weighted or FLAIR MRI, mostly reflecting small-vessel disease (demyelination, axon loss and enlarged spaces around vessels). They become nearly universal in older adults (95% of people aged 60 to 90 in the Rotterdam Scan Study had some) and are associated with hypertension, slower processing speed and higher risk of stroke and dementia.' },
+
+  /* ---------------------------- LECTURE 11 ---------------------------- */
+  { id:'neuroeconomics', answer:'Neuroeconomics', aliases:['neural economics','decision neuroscience'], cat:'decision', unit:'L11', source:'Lecture 11 (what would an economist choose?)',
+    clues:[
+      'Platt and Glimcher\'s 1999 Nature paper, showing that monkey parietal neurons scale with the size and probability of an expected juice reward, is often cited as one of its founding studies.',
+      'Its experiments usually use real stakes, such as paying out one randomly chosen trial, so that choices made in a brain scanner reveal true preferences.',
+      'In the lecture, it looks in the brain for the economist\'s quantities, such as expected value and utility, asking whether the brain computes anything like them, and where.',
+      'Behavioral economics documents how people\'s choices depart from rational models; this field also asks how the brain computes the values behind those choices.',
+      'The field that combines economics, psychology and neuroscience to study how the brain values options and makes decisions.'],
+    learn:'The field that combines economics, psychology and neuroscience to study how the brain assigns value to options and chooses among them. It looks for the variables of formal choice models, such as expected value, utility and prediction errors, in neural activity, as in early recordings of reward-scaled firing in monkey parietal cortex (Platt and Glimcher, 1999). Behavioral economics describes how choices depart from rational models; neuroeconomics also asks how the brain produces them.' },
+
+  { id:'expected_value', answer:'Expected value', aliases:['EV','expected payoff','expected monetary value','mathematical expectation'], cat:'decision', unit:'L11', source:'Lecture 11 study guide',
+    clues:[
+      'Christiaan Huygens formalized it in a 1657 treatise, after hearing in Paris of the stakes-dividing problem that Pascal and Fermat had solved in their 1654 letters.',
+      'For a fair six-sided die it is 3.5, a number no single roll can produce, because it is the long-run average over many rolls.',
+      'In the lecture, a coin flip to win $20 or lose $10 comes out at +$5 by this rule (half of $20 minus half of $10), so a rational chooser should flip.',
+      'Utility measures how much an outcome is worth to the chooser; this uses the objective amounts, weighting each possible outcome by its probability and adding them up.',
+      'The average result of a choice, found by multiplying each possible outcome by its probability and adding up the products.'],
+    learn:'The probability-weighted average of a choice\'s possible outcomes: multiply each outcome by its chance and add them up. A coin flip to win $20 or lose $10 has an expected value of half of $20 minus half of $10, or +$5, so an expected-value maximizer accepts every favorable bet. Yet most people turn down the lecture\'s +$1 coin flip, and many the +$5 one, which is why economists use utility, value as the chooser feels it, and why prospect theory adds loss aversion.' },
+
+  { id:'utility', answer:'Utility', aliases:['subjective value','utility function','subjective utility'], cat:'decision', unit:'L11', source:'Lecture 11 (what would an economist choose?)',
+    clues:[
+      'Daniel Bernoulli (1738) proposed that it grows ever more slowly as wealth rises, roughly with its logarithm, to explain why no one would pay much to play the St. Petersburg coin game.',
+      'In von Neumann and Morgenstern\'s theory, a chooser whose preferences obey a few consistency axioms acts as if maximizing its probability-weighted average.',
+      'In the lecture, a rational chooser takes the option worth the most, or the one with the most of this: value as the chooser feels it.',
+      'Expected value adds up objective amounts weighted by their chances; this is how much an outcome is worth to the person, so an extra $100 can mean little to a millionaire.',
+      'In economics, the subjective worth or satisfaction a person gets from an outcome, which a rational chooser is assumed to maximize.'],
+    learn:'In economics, the subjective value or satisfaction an outcome gives the chooser, as opposed to its objective amount. Bernoulli (1738) proposed that utility grows more slowly as wealth increases (diminishing marginal utility), which explains why people turn down fair gambles, and von Neumann and Morgenstern showed that consistent choosers act as if maximizing expected utility. Expected value uses objective amounts; utility depends on the person.' },
+
+  { id:'orbitofrontal_cortex', answer:'Orbitofrontal cortex', aliases:['OFC','orbitofrontal','orbital frontal cortex','orbital prefrontal cortex','orbitofrontal area'], cat:'anatomy', unit:'L11', source:'Lecture 11 study guide', lab:'Cortex_Explorer.html',
+    clues:[
+      'Rolls and colleagues (1989) found that its taste neurons in monkeys responded less and less to a food as the animal ate its fill of it, but still responded to other foods.',
+      'Its value neurons adapt to the range of values on offer: the wider the range, the less their firing changes for each step in value (Padoa-Schioppa, 2009).',
+      'In the lecture, monkeys valued one drop of juice A at about 4 drops of B, and its neurons fired for the value of the chosen juice, whichever juice it was (Padoa-Schioppa and Assad, 2006).',
+      'The dorsolateral prefrontal cortex on the outer surface supports working memory and control; this region on the underside of the frontal lobes puts a value on each option.',
+      'The region on the underside of the frontal lobes, just above the eye sockets, whose neurons encode how much options are worth so they can be compared.'],
+    learn:'The cortex on the underside of the frontal lobes, above the orbits (eye sockets). Its neurons encode the value of offered and chosen goods on one scale: in monkeys choosing between juices, OFC neurons fired for the value of the chosen juice whichever juice it was (Padoa-Schioppa and Assad, 2006), and they rescale to the range of values available (Padoa-Schioppa, 2009). In humans, medial OFC activity rises with what people will pay for foods (Plassmann et al., 2007); the overlapping vmPFC is the main value hub in fMRI.' },
+
+  { id:'common_currency', answer:'Common currency', aliases:['common currency hypothesis','common neural currency','common scale of value','common value scale'], cat:'decision', unit:'L11', source:'Lecture 11 (how do you compare apples and oranges?)',
+    clues:[
+      'Shizgal and Conover (1996) argued for it after rats gave up electrical stimulation of the lateral hypothalamus when sugar water was available, as if both rewards were priced on one scale.',
+      'If values sit on a single scale, choices should be transitive, and monkeys choosing among three juices generally were (Padoa-Schioppa and Assad, 2008).',
+      'In the lecture, orbitofrontal neurons put two juices on one scale, firing for the value of the chosen juice in the monkey\'s own exchange rate, whichever juice it was.',
+      'Utility is how much an outcome is worth to the chooser; this is the idea that the brain puts unlike goods, such as juice, food and money, on one shared scale so they can be compared.',
+      'The idea that the brain converts the values of different goods, apples and oranges, into one scale so that it can compare them.'],
+    learn:'The idea that the brain represents the values of very different goods (foods, juices, money, social rewards) on a single shared scale, so that unlike options can be compared, much as money lets an economy price apples and oranges. Orbitofrontal neurons encode the value of the chosen juice whichever juice it is (Padoa-Schioppa and Assad, 2006), and one vmPFC region tracks the value of foods, trinkets and money alike (Chib et al., 2009). Utility is the value itself; the common currency is the shared scale.' },
+
+  { id:'vmpfc', answer:'Ventromedial prefrontal cortex', aliases:['vmPFC','ventromedial PFC','ventromedial prefrontal','ventromedial frontal cortex','ventromedial frontal lobe'], cat:'anatomy', unit:'L11', source:'Lecture 11 (where does the brain compute value?)', lab:'Cortex_Explorer.html',
+    clues:[
+      'Eslinger and Damasio (1985) described patient EVR, whose tumor surgery left it damaged on both sides: he kept normal or superior test scores but went bankrupt and divorced after a string of bad decisions.',
+      'People with damage here keep choosing from the high-paying but money-losing decks of the Iowa Gambling Task and show no warning sweat before risky picks (Bechara et al., 1997).',
+      'In the lecture, a meta-analysis of 206 studies found value signals converging here and in the ventral striatum, and one region here tracked the value of food, money and objects alike.',
+      'The nucleus accumbens is the subcortical part of the brain\'s valuation system; this is its main cortical part, on the lower inner surface of the frontal lobes.',
+      'The lower middle part of the frontal lobes, the cortical hub where human fMRI finds value signals for food, money and objects alike.'],
+    learn:'The lower, medial part of the prefrontal cortex, overlapping medial orbitofrontal and anterior cingulate cortex. In fMRI its activity scales with the subjective value of options: a meta-analysis of 206 studies found value signals converging here and in the ventral striatum (Bartra et al., 2013), and one vmPFC region tracks the value of foods, trinkets and money (Chib et al., 2009). Damage here leaves IQ intact but impairs real-life decisions (patient EVR; Bechara et al., 1997).' },
+
+  { id:'striatum', answer:'Striatum', aliases:['corpus striatum','neostriatum','striatal'], cat:'anatomy', unit:'L11', source:'Lecture 11 (do human brains use prediction errors?)', lab:'MRI_Explorer.html',
+    clues:[
+      'Its name refers to a striped look, from bands of gray matter that cross a large white matter tract, and its neurons are hit first and hardest in Huntington\'s disease.',
+      'Most of its neurons are GABA-releasing medium spiny neurons, whose D1 or D2 receptors divide them into the direct and indirect pathways of the basal ganglia.',
+      'In the lecture, fMRI here tracked reward prediction errors (O\'Doherty et al., 2003; McClure et al., 2003), and its value signal fell more steeply for losses than it rose for gains (Tom et al., 2007).',
+      'The nucleus accumbens is only its lower front part; this is the whole structure, including the caudate nucleus and the putamen.',
+      'The large subcortical structure made up of the caudate, putamen and nucleus accumbens, the main input to the basal ganglia and main target of dopamine neurons.'],
+    learn:'The main input structure of the basal ganglia, made up of the caudate nucleus and putamen (dorsal striatum) and the nucleus accumbens (ventral striatum). It receives input from most of the cortex and dense dopamine input from the midbrain. In fMRI it tracks reward prediction errors (O\'Doherty et al., 2003; McClure et al., 2003), responds to near-misses as it does to wins (Clark et al., 2009) and shows neural loss aversion, with activity falling faster for possible losses than it rises for gains (Tom et al., 2007).' },
+
+  { id:'dopamine', answer:'Dopamine', aliases:['DA','dopaminergic','3-hydroxytyramine'], cat:'neuron', unit:'L11', source:'Lecture 11 (what do dopamine neurons signal?)',
+    clues:[
+      'Arvid Carlsson showed in the late 1950s that it is a transmitter in its own right rather than just a precursor of noradrenaline, work that earned him a share of the 2000 Nobel Prize.',
+      'A catecholamine made from the amino acid tyrosine, it is converted into noradrenaline in one further step and is cleared from synapses by a transporter that cocaine blocks.',
+      'In the lecture, the midbrain neurons that release it burst for unexpected juice, did nothing for fully expected juice, and paused when expected juice did not arrive (Schultz et al., 1997).',
+      'GABA is the brain\'s main inhibitory transmitter; this neuromodulator, released by small groups of midbrain neurons, teaches the value of rewards and is lost in Parkinson\'s disease.',
+      'The neurotransmitter made by neurons in the substantia nigra and ventral tegmental area, central to reward, learning and movement.'],
+    learn:'A catecholamine neuromodulator made by neurons in the substantia nigra and ventral tegmental area of the midbrain, which project to the striatum and frontal cortex. Dopamine neurons burst for better-than-expected rewards and pause for worse-than-expected ones, signaling reward prediction errors (Schultz et al., 1997), and drugs that raise dopamine (L-DOPA) or block its receptors (haloperidol) change reward learning (Pessiglione et al., 2006). Loss of its neurons in the substantia nigra causes Parkinson\'s disease.' },
+
+  { id:'wolfram_schultz', answer:'Wolfram Schultz', aliases:['Schultz','W. Schultz'], cat:'history', unit:'L11', source:'Lecture 11 (what do dopamine neurons signal?)',
+    clues:[
+      'He shared the 2017 Brain Prize with Peter Dayan and Ray Dolan for work linking learning to reward.',
+      'He worked at the University of Fribourg from 1977 to 2001 and then at Cambridge, recording single midbrain neurons in monkeys as they learned which cues predicted juice.',
+      'In the lecture, his recordings showed the burst moving from the juice to a light that predicted it, and a pause when the juice was due but did not come.',
+      'Hubel and Wiesel recorded single neurons to find what visual cortex responds to; this neurophysiologist recorded dopamine neurons to find how the brain learns about rewards.',
+      'The neurophysiologist whose recordings from monkey dopamine neurons showed that they signal reward prediction errors.'],
+    learn:'Neurophysiologist at the University of Fribourg (1977 to 2001) and then Cambridge who recorded single dopamine neurons in the midbrains of monkeys. He found that they burst for unpredicted rewards, shift their response to cues that predict reward, and pause when a predicted reward is omitted: the signature of a reward prediction error, as in temporal-difference learning (Schultz, Dayan and Montague, 1997). He shared the 2017 Brain Prize with Peter Dayan and Ray Dolan.' },
+
+  { id:'prediction_error', answer:'Prediction error', aliases:['reward prediction error','RPE','reward prediction error signal','prediction error signal','dopamine prediction error'], cat:'decision', unit:'L11', source:'Lecture 11 study guide',
+    clues:[
+      'Rescorla and Wagner\'s 1972 model of conditioning is built on it, which explains blocking: a new cue paired with an already fully anticipated outcome gains no strength.',
+      'Delta-rule learning changes a value estimate by a fixed fraction of this quantity on every trial, so learning stops once outcomes are fully anticipated.',
+      'In the lecture\'s formula it is the juice (or a light that signals it) minus the juice expected: all surprise on trial 1, split between light and juice by trial 10.',
+      'Temporal-difference learning is the algorithm; this is the teaching signal it uses to update values, which dopamine neurons appear to carry.',
+      'The difference between the reward received and the reward expected, positive when things turn out better than expected.'],
+    learn:'The difference between the reward received and the reward expected (a reward prediction error). Midbrain dopamine neurons burst for better-than-expected rewards, do not respond to fully predicted ones, and pause when a predicted reward is omitted (Schultz, Dayan and Montague, 1997), and the human striatum shows the same signal in fMRI. Learning rules such as Rescorla-Wagner and temporal-difference learning update values in proportion to it, so learning stops once rewards are fully predicted.' },
+
+  { id:'td_learning', answer:'Temporal-difference learning', aliases:['TD learning','TD model','TD algorithm','temporal difference model','TD rule'], cat:'decision', unit:'L11', source:'Lecture 11 (do human brains use prediction errors?)',
+    clues:[
+      'Richard Sutton formalized it in 1988, and Gerald Tesauro\'s backgammon program used it to teach itself to near world-champion level in the early 1990s.',
+      'Rather than waiting for the final outcome, it updates each moment\'s estimate of future reward toward the reward just received plus the next moment\'s estimate, so credit flows back to the earliest reliable cue.',
+      'In the lecture it was the rule machines use (Sutton, 1988), and it explains why the burst moves from the juice to the earliest reliable sign of it, as a logo or notification sound comes to excite us.',
+      'Hebb\'s rule strengthens synapses between cells that fire together; this algorithm instead changes predictions moment by moment in proportion to a reward prediction error.',
+      'The reinforcement algorithm that updates predictions of future reward at every moment using a reward prediction error, a model of what dopamine neurons signal.'],
+    learn:'A reinforcement-learning algorithm (Sutton, 1988) that updates predictions of future reward at each moment, using the difference between successive predictions plus any reward received. Because a cue that reliably predicts reward comes to carry value itself, the error moves from the reward to the earliest predictive cue, just as dopamine bursts do; Montague, Dayan and Sejnowski (1996) proposed that dopamine neurons carry this error. The Rescorla-Wagner rule updates once per trial; TD learning updates within a trial.' },
+
+  { id:'l_dopa', answer:'L-DOPA', aliases:['levodopa','L-3,4-dihydroxyphenylalanine','DOPA'], cat:'drugs', unit:'L11', source:'Lecture 11 (do human brains use prediction errors?)',
+    clues:[
+      'Oliver Sacks\'s book Awakenings (1973) describes giving it in 1969 to survivors of encephalitis lethargica who had been frozen for decades.',
+      'It crosses the blood-brain barrier, unlike the transmitter it becomes, and is given with a second drug that stops it from being converted before it reaches the brain.',
+      'In the lecture, people given it won more money than people given haloperidol (£66.7 vs. £61.0) and had larger striatal prediction errors, though their losses did not change (Pessiglione et al., 2006).',
+      'Pramipexole and ropinirole act on the receptors directly; this is the precursor that surviving neurons turn into the transmitter itself.',
+      'The amino-acid precursor of the transmitter lost in Parkinson\'s disease, taken by mouth as the standard treatment for the disease.'],
+    learn:'Levodopa, the amino-acid precursor of dopamine. Unlike dopamine it crosses the blood-brain barrier and is converted to dopamine in the brain; it has been the standard treatment for Parkinson\'s disease since the late 1960s, now usually combined with carbidopa. In healthy volunteers, L-DOPA increased striatal prediction errors and money won relative to the dopamine blocker haloperidol (Pessiglione et al., 2006). Dopamine agonists, by contrast, act directly on dopamine receptors.' },
+
+  { id:'haloperidol', answer:'Haloperidol', aliases:['Haldol'], cat:'drugs', unit:'L11', source:'Lecture 11 (do human brains use prediction errors?)',
+    clues:[
+      'Paul Janssen\'s laboratory in Belgium synthesized it in 1958 while trying to make stronger painkillers from relatives of pethidine.',
+      'A butyrophenone, it also comes as a monthly long-acting injection and is used in hospitals for agitated delirium and for nausea.',
+      'In the lecture, people given it won less money (£61.0) than people given L-DOPA (£66.7) and had smaller striatal prediction errors (Pessiglione et al., 2006).',
+      'L-DOPA raises the brain\'s dopamine; this drug blocks dopamine receptors.',
+      'A typical antipsychotic drug that blocks dopamine D2 receptors.'],
+    learn:'A typical (first-generation) antipsychotic, synthesized at Janssen in 1958, that blocks dopamine D2 receptors. It reduces hallucinations and delusions in schizophrenia but can cause parkinsonian side effects, because it also blocks dopamine in the striatum. In the lecture\'s study, volunteers on haloperidol had smaller striatal reward prediction errors and won less than volunteers on L-DOPA, which raises dopamine (Pessiglione et al., 2006).' },
+
+  { id:'dopamine_agonist', answer:'Dopamine agonist', aliases:['dopamine receptor agonist','DA agonist','dopaminergic agonist','D2 agonist'], cat:'drugs', unit:'L11', source:'Lecture 11 study guide',
+    clues:[
+      'Bromocriptine, an ergot derivative developed to suppress the milk hormone prolactin, was among the first of these tested in Parkinson\'s disease (Calne et al., 1974).',
+      'Compared with the precursor treatment, it is less likely to cause the writhing movements (dyskinesias) that come with years of therapy, but more likely to cause sleepiness, swelling and hallucinations.',
+      'In the lecture, 17.1% of Parkinson\'s patients taking one, such as pramipexole or ropinirole, had an impulse control disorder, against 6.9% of those not taking one (Weintraub et al., 2010).',
+      'L-DOPA is a precursor that neurons convert into the transmitter; this drug skips that step and stimulates the transmitter\'s receptors directly.',
+      'A drug, such as pramipexole or ropinirole, that mimics the transmitter lost in Parkinson\'s disease by activating its receptors directly.'],
+    learn:'A drug that binds to and activates dopamine receptors directly, mimicking dopamine, rather than being converted into it as L-DOPA is. Agonists such as pramipexole and ropinirole (mainly D2 and D3) treat Parkinson\'s disease and restless legs syndrome. In a survey of 3,090 Parkinson\'s patients, impulse control disorders (compulsive gambling, buying, binge eating and sexual behavior) affected 17.1% of those taking an agonist versus 6.9% of the rest (Weintraub et al., 2010), an association rather than proof of cause.' },
+
+  { id:'impulse_control_disorder', answer:'Impulse control disorder', aliases:['ICD','impulsive-compulsive behavior','ICB'], cat:'lesion', unit:'L11', source:'Lecture 11 study guide',
+    clues:[
+      'DSM-IV listed pathological gambling in this category alongside kleptomania and pyromania; DSM-5 moved gambling to the addictive disorders.',
+      'In Parkinson\'s disease they are more common in younger patients and in those with a family history of gambling problems, and they often go unreported unless doctors ask.',
+      'In the lecture, compulsive buying (7.2% vs. 2.9%), gambling (6.4% vs. 2.3%), binge eating and sexual behavior were all more common in Parkinson\'s patients on dopamine agonists (Weintraub et al., 2010).',
+      'The near-miss effect is a quirk of how losses feel to any slot-machine player; these are clinical patterns of repeated, harmful reward seeking.',
+      'A psychiatric condition in which a person cannot resist urges to gamble, shop, binge eat or seek sex, a known side effect of dopamine agonists.'],
+    learn:'A psychiatric condition marked by failure to resist urges or temptations to perform harmful but rewarding acts, such as compulsive gambling, buying, binge eating or sexual behavior. In Parkinson\'s disease they are linked to dopamine agonists: among 3,090 patients, 17.1% of those on agonists had one versus 6.9% of the rest (Weintraub et al., 2010), and they usually improve when the dose is reduced. One reading is that an overactive dopamine teaching signal keeps people chasing rewards that are not worth it.' },
+
+  { id:'parkinsons_disease', answer:'Parkinson\'s disease', aliases:['Parkinson\'s','Parkinson disease','PD','paralysis agitans','shaking palsy','idiopathic Parkinson\'s disease'], cat:'lesion', unit:'L11', source:'Lecture 11 (can a dopamine drug make you gamble?)',
+    clues:[
+      'Its namesake, a London surgeon, described six cases in an 1817 essay, and Charcot later proposed naming the condition after him.',
+      'Loss of smell, constipation and acting out dreams can precede its movement symptoms by years, and affected neurons contain clumps of alpha-synuclein called Lewy bodies.',
+      'In the lecture, it kills dopamine neurons, so patients take drugs that boost dopamine, and among 3,090 patients those on agonists had nearly three times the rate of compulsive gambling.',
+      'Alzheimer\'s is marked by memory loss as neurons die in the medial temporal lobe; this disorder is marked by tremor and slowness as dopamine neurons die in the midbrain.',
+      'The movement disorder with tremor, rigidity and slowed movement, caused by the death of dopamine neurons in the substantia nigra.'],
+    learn:'A neurodegenerative movement disorder, described by James Parkinson in 1817, with resting tremor, rigidity and slowed movement. It results mainly from the death of dopamine neurons in the substantia nigra that project to the striatum, and is treated with L-DOPA, dopamine agonists and deep brain stimulation. Because these drugs also act on the reward system, some patients develop impulse control disorders such as compulsive gambling (Weintraub et al., 2010).' },
+
+  { id:'near_miss_effect', answer:'Near-miss effect', aliases:['near miss','near-miss phenomenon','near win'], cat:'decision', unit:'L11', source:'Lecture 11 (why are slot machines so hard to quit?)',
+    clues:[
+      'Reid (1986) reviewed it in the Journal of Gambling Behavior, noting that some instant lotteries and slot machines are built to produce it more often than chance would.',
+      'Although it carries no information about the next play, players who picked their own symbol rated it as even less pleasant than a clear loss (Clark et al., 2009).',
+      'In the lecture, it activated the ventral striatum and anterior insula, regions that responded to wins, and gambling severity predicted the midbrain response to it (Chase and Clark, 2010).',
+      'Loss aversion makes losses feel worse than equal gains; this makes one kind of loss, one that looks almost like a win, feel motivating.',
+      'A loss that comes close to a win, such as a slot machine stopping one symbol short of the jackpot, which makes people want to keep playing.'],
+    learn:'The tendency for a loss that looks almost like a win, such as two matching slot-machine symbols with the third just off the payline, to increase the urge to keep gambling, even though it says nothing about the next spin. Near-misses are rated unpleasant but, when players choose their own symbol, raise the desire to play and activate the ventral striatum and anterior insula like wins (Clark et al., 2009), and gambling severity predicts the midbrain response to them (Chase and Clark, 2010).' },
+
+  { id:'prospect_theory', answer:'Prospect theory', aliases:['cumulative prospect theory'], cat:'decision', unit:'L11', source:'Lecture 11 (why do losses loom larger than gains?)',
+    clues:[
+      'Its 1979 paper in Econometrica, subtitled \'an analysis of decision under risk\', became one of the most cited in economics; a 1992 \'cumulative\' version extended it.',
+      'Besides its value curve, it uses a probability weighting function that overweights small probabilities, which helps explain why people buy both lottery tickets and insurance.',
+      'In the lecture, its curve, with the median parameters of Tversky and Kahneman (1992), made a $100 win feel like +58 and a $100 loss like -129, 2.25 times as much.',
+      'Expected utility theory evaluates final wealth; this theory evaluates gains and losses from a reference point, with an S-shaped curve that is steeper for losses.',
+      'Kahneman and Tversky\'s theory of how people actually choose under risk, built on reference points, diminishing sensitivity and loss aversion.'],
+    learn:'Kahneman and Tversky\'s (1979; cumulative version 1992) descriptive theory of decisions under risk. Outcomes are valued as gains or losses relative to a reference point; the value function is concave for gains, convex for losses and about twice as steep for losses (loss aversion; median 2.25 in 1992), and small probabilities are overweighted. It explains framing effects and refusals of favorable bets that expected utility theory cannot, and was cited in Kahneman\'s 2002 Nobel Prize.' },
+
+  { id:'kahneman_tversky', answer:'Kahneman and Tversky', aliases:['Tversky and Kahneman','Kahneman Tversky','Tversky Kahneman','Daniel Kahneman','Amos Tversky','Kahneman','Tversky','Danny Kahneman'], cat:'history', unit:'L11', source:'Lecture 11 (why do losses loom larger than gains?)',
+    clues:[
+      'One of the pair received the 2002 Nobel Prize in economics; the other had died in 1996, and the prize is not given posthumously.',
+      'Israeli psychologists who began working together at the Hebrew University around 1969, they described judgment heuristics such as availability and anchoring (1974).',
+      'In the lecture, their 1981 problem about a disease expected to kill 600 people led 72% to choose the sure program when lives saved were described, but only 22% when deaths were.',
+      'Wolfram Schultz recorded neurons to learn how rewards are valued; this pair used simple hypothetical choices to show how people depart from rational choice.',
+      'The two psychologists who developed prospect theory and described loss aversion and the framing effect.'],
+    learn:'Daniel Kahneman and Amos Tversky, Israeli psychologists whose collaboration from 1969 transformed the psychology of judgment and decision making and helped found behavioral economics. They described heuristics and biases (1974), developed prospect theory (1979, 1992) with its reference point, diminishing sensitivity and loss aversion, and demonstrated framing effects (1981). Kahneman received the 2002 Nobel Prize in economics; Tversky had died in 1996.' },
+
+  { id:'reference_point', answer:'Reference point', aliases:['reference dependence','reference-dependent preferences','reference level','reference state'], cat:'decision', unit:'L11', source:'Lecture 11 (why do losses loom larger than gains?)',
+    clues:[
+      'Harry Markowitz proposed in 1952 that utility be defined on gains and losses from a person\'s \'customary wealth\', an idea Kahneman and Tversky later made central.',
+      'Olympic bronze medalists look happier than silver medalists, perhaps because they compare themselves with getting no medal rather than with winning gold (Medvec et al., 1995).',
+      'In the lecture, prospect theory\'s first idea: a dollar won or lost is measured from where you stand, your current state, not from your total wealth.',
+      'Diminishing sensitivity describes the curve flattening as outcomes get farther from it; this is the neutral spot itself, where the curve crosses zero.',
+      'The baseline, usually the status quo, from which outcomes are judged as gains or losses.'],
+    learn:'The baseline, usually the current state or status quo, against which outcomes are coded as gains or losses. Markowitz (1952) suggested defining utility on changes from customary wealth, and in prospect theory (Kahneman and Tversky, 1979) the value function is anchored at the reference point, with losses weighted more than gains. Shifting the reference point, as framing does, can make the same outcome feel like a gain or a loss.' },
+
+  { id:'diminishing_sensitivity', answer:'Diminishing sensitivity', aliases:['diminishing marginal sensitivity','decreasing sensitivity','diminishing sensitivity principle'], cat:'decision', unit:'L11', source:'Lecture 11 (why do losses loom larger than gains?)',
+    clues:[
+      'Kahneman and Tversky borrowed it from psychophysics, where Weber\'s law says the smallest noticeable change grows in proportion to the size of the stimulus.',
+      'It makes the value curve concave for gains and convex for losses, which on its own favors a sure gain over a gamble but a gamble over a sure loss.',
+      'In the lecture, going from $0 to $100 feels bigger than going from $100 to $200: each extra dollar adds less.',
+      'Loss aversion makes the curve steeper for losses than for gains; this makes the curve flatten as amounts grow, on both sides of the reference point.',
+      'The principle in prospect theory that each additional dollar gained or lost has a smaller psychological impact than the one before.'],
+    learn:'The principle in prospect theory that the psychological impact of a change shrinks as it moves farther from the reference point: $0 to $100 feels bigger than $100 to $200, and the same holds for losses. It makes the value function concave for gains and convex for losses, producing risk aversion for gains and risk seeking for losses. It parallels Weber\'s law in perception and Bernoulli\'s diminishing marginal utility; loss aversion is a separate feature, the steeper slope for losses.' },
+
+  { id:'loss_aversion', answer:'Loss aversion', aliases:['loss averse','losses loom larger than gains','aversion to losses','loss aversion coefficient'], cat:'decision', unit:'L11', source:'Lecture 11 study guide',
+    clues:[
+      'Pope and Schweitzer (2011) found that professional golfers sink putts for par more often than equally long putts for birdie, as if a bogey hurt more than a birdie pleased.',
+      'Kahneman, Knetsch and Thaler (1990) used it to explain why students given a mug demanded about twice as much to sell it as other students would pay to buy one.',
+      'In the lecture, most people turn down a coin flip to win $12 or lose $10, and the median person in the scanner accepted 50/50 bets only when the win was at least about 1.93 times what could be lost (Tom et al., 2007).',
+      'Diminishing sensitivity makes each extra dollar count less, whether won or lost; this makes what you could lose count about twice as much as an equal amount you could win.',
+      'The tendency to weigh what you lose about twice as heavily as an equal amount that you win.'],
+    learn:'The tendency for losses to loom larger than equal gains: losing $100 feels about twice as bad as winning $100 feels good (median 2.25 in Tversky and Kahneman, 1992; 1.93 in Tom et al., 2007), so people refuse 50/50 bets with positive expected value. Striatal and vmPFC value signals fall more steeply for possible losses than they rise for gains (Tom et al., 2007), and two patients without amygdalae showed no loss aversion (De Martino et al., 2010). Unlike risk aversion, it concerns losses, not uncertainty.' },
+
+  { id:'amygdala', answer:'Amygdala', aliases:['amygdalae','amygdaloid complex','amygdaloid body','amygdaloid nucleus','amygdaloid nuclei'], cat:'anatomy', unit:'L11', source:'Lecture 11 (what if you had no amygdala?)', lab:'MRI_Explorer.html',
+    clues:[
+      'Klüver and Bucy (1939) found that monkeys whose temporal lobes, including this structure, were removed became tame and fearless and put objects in their mouths.',
+      'Its lateral nucleus receives sensory input and its central nucleus drives freezing, heart-rate and stress-hormone responses through the hypothalamus and brainstem.',
+      'In the lecture, S.M. and A.P., whose rare disease destroyed it on both sides, showed no loss aversion, and in the framing task it was more active when choices followed the wording.',
+      'The hippocampus, just behind it in the medial temporal lobe, is needed for episodic memory; this almond-shaped structure in front of it is central to fear and seems needed for loss aversion.',
+      'The almond-shaped cluster of nuclei deep in the front of the temporal lobe, central to fear and emotional learning.'],
+    learn:'An almond-shaped group of nuclei in the anterior medial temporal lobe, in front of the hippocampus, central to fear, emotional learning and the detection of threat. In decision making, it was more active when people\'s choices followed a gain or loss frame (De Martino et al., 2006), and patients S.M. and A.P., whose amygdalae were destroyed by Urbach-Wiethe disease, showed no loss aversion (De Martino, Camerer and Adolphs, 2010), although fMRI did not find it tracking losses (Tom et al., 2007).' },
+
+  { id:'patient_sm', answer:'Patient S.M.', aliases:['S.M.','SM','patient SM','SM-046'], cat:'history', unit:'L11', source:'Lecture 11 (what if you had no amygdala?)',
+    clues:[
+      'Her trouble recognizing fear in faces vanished when she was told to look at the eyes, which she normally ignored (Adolphs et al., 2005).',
+      'Breathing air rich in carbon dioxide gave her a panic attack, showing that fear triggered from inside the body does not need the structure she lacks (Feinstein et al., 2013).',
+      'In the lecture, her loss aversion was 0.76, against 1.52 for six matched people; A.P., with the same rare disease, scored 1.06 (De Martino, Camerer and Adolphs, 2010).',
+      'H.M.\'s surgery removed much of both medial temporal lobes and left him amnesic; this woman\'s Urbach-Wiethe disease destroyed both amygdalae and left her almost without fear.',
+      'The woman, known by her initials, whose bilateral amygdala damage from a rare genetic disease left her almost without fear.'],
+    learn:'A woman with Urbach-Wiethe disease (lipoid proteinosis), which destroyed both amygdalae. She is impaired at recognizing fear in faces (Adolphs et al., 1994) and shows almost no fear of snakes, spiders or haunted houses (Feinstein et al., 2011), yet inhaled carbon dioxide caused panic (Feinstein et al., 2013). Her loss aversion was 0.76, versus 1.52 in matched controls (De Martino, Camerer and Adolphs, 2010), suggesting the amygdala is needed for losses to loom larger than gains.' },
+
+  { id:'framing_effect', answer:'Framing effect', aliases:['framing','framing bias','gain-loss framing','risky-choice framing'], cat:'decision', unit:'L11', source:'Lecture 11 (the framing effect)',
+    clues:[
+      'McNeil and colleagues (1982) showed that even physicians chose surgery over radiation more often when outcomes were described as survival rates rather than death rates.',
+      'It shrinks when people decide in a second language, which may feel more distant and less emotional (Keysar, Hayakawa and An, 2012).',
+      'In the lecture, people gambled on 42.9% of trials when the sure option was worded as money kept, but on 61.6% when it was worded as money lost (De Martino et al., 2006).',
+      'Loss aversion weighs real losses more than equal gains; this changes choices when nothing but the wording of identical outcomes changes, from gains to losses.',
+      'The tendency to choose differently depending on whether the same options are described as gains or as losses.'],
+    learn:'The tendency for choices to change when the same options are described differently, especially as gains or losses, which violates the rational principle of description invariance. In Tversky and Kahneman\'s (1981) disease problem, 72% chose a sure option described as saving 200 of 600 lives, but only 22% chose the identical option described as 400 deaths. In the scanner, choices that followed the frame engaged the amygdala and resisting it engaged the anterior cingulate (De Martino et al., 2006).' },
+
+  { id:'risk_aversion', answer:'Risk aversion', aliases:['risk averse','risk avoidance'], cat:'decision', unit:'L11', source:'Lecture 11 (the framing effect)',
+    clues:[
+      'Pratt (1964) and Arrow (1965) measured it by how sharply a person\'s utility curve bends, a measure now named after both of them.',
+      'Under expected utility it follows from a concave utility curve, and it explains why people buy insurance that costs more than its average payout.',
+      'In the lecture, 72% of students showed it by picking a program that saves 200 of 600 people for sure over a one-in-three chance of saving all 600.',
+      'Expected value treats a sure $20 and a 40% chance of $50 as equal; this is the tendency to take the sure $20.',
+      'The preference for a certain outcome over a gamble with an equal or higher expected value.'],
+    learn:'The preference for a sure outcome over a gamble with the same (or even higher) expected value, as when people take a sure $20 rather than a 40% chance of $50. In expected utility theory it follows from a concave utility function (the Arrow-Pratt measure); in prospect theory it holds for gains, while people become risk seeking for losses, which is why describing the same options as gains or losses changes choices. It differs from loss aversion, which is about losses weighing more than gains.' },
+
+  { id:'temporal_discounting', answer:'Temporal discounting', aliases:['delay discounting','time discounting','intertemporal discounting','temporal discount','discounting of delayed rewards'], cat:'decision', unit:'L11', source:'Lecture 11 study guide',
+    clues:[
+      'Paul Samuelson\'s 1937 model of choices over time assumed it happens at a constant rate per period, like compound interest in reverse.',
+      'Its steepness, the rate k, varies widely between people and is steeper in smokers, people with drug addictions and problem gamblers.',
+      'In the lecture\'s decision 1, people who took $50 today over $60 in a month gave up a 20% return for one month of waiting.',
+      'Risk aversion makes uncertain rewards worth less than sure ones; this makes delayed rewards worth less than immediate ones.',
+      'The decline in the subjective value of a reward the longer you have to wait for it.'],
+    learn:'The decrease in the subjective value of a reward with the delay to receiving it, so that $60 in a month can be worth less than $50 today. Its steepness (the discount rate, k) differs between people, and steep discounting is associated with addiction and problem gambling. People discount hyperbolically rather than at a constant (exponential) rate, which produces preference reversals: patience about the distant future but impatience about now.' },
+
+  { id:'hyperbolic_discounting', answer:'Hyperbolic discounting', aliases:['hyperbolic discount function','hyperbolic model','hyperbolic time discounting','hyperbolic delay discounting','hyperbolic discount'], cat:'decision', unit:'L11', source:'Lecture 11 (why does now beat later?)',
+    clues:[
+      'Ainslie (1975) argued that it explains impulsiveness, and why people and pigeons act in advance to commit themselves to a larger, later reward.',
+      'Mazur (1987) found that it fit pigeons\' choices between delayed food rewards better than a constant-rate model, using an adjusting-delay procedure.',
+      'In the lecture, with k = 0.5 per month, $60 in a month was worth $40 today, and the curves for $50 in 12 months and $60 in 13 months crossed at month 9.',
+      'Exponential models lose the same fraction of value each month, so rankings never flip; this model falls steeply at first, so a sooner reward can overtake a later one as both get close.',
+      'The model in which a reward\'s value is divided by 1 + k times the delay, explaining why people are patient about the future but impatient about now.'],
+    learn:'A model of temporal discounting in which a reward\'s present value is V = A / (1 + kD) for amount A, delay D and discount rate k (Mazur, 1987). Value drops steeply over short delays and flattens over long ones, so the curves for a smaller-sooner and a larger-later reward cross: seen from afar the larger reward wins, but up close the sooner one does, a preference reversal (Ainslie, 1975). Exponential discounting, at a constant rate, never produces such reversals.' },
+
+  { id:'preference_reversal', answer:'Preference reversal', aliases:['dynamic inconsistency','time inconsistency','time-inconsistent preferences','intertemporal preference reversal'], cat:'decision', unit:'L11', source:'Lecture 11 (now or later?)',
+    clues:[
+      'Strotz\'s 1955 economics paper on myopic planning, which treats it formally, opens with the Odyssey passage in which the hero asks to be bound hard and fast.',
+      'Constant-rate (exponential) models of delay can never produce it, and commitment devices, such as savings plans that lock money away, exist to guard against it.',
+      'In the lecture, people who took $50 today over $60 in a month but chose $60 in 13 months over $50 in 12 months showed it: the same extra month and $10.',
+      'Hyperbolic discounting is the model; this is the behavior it predicts, a switch in choice as two rewards draw nearer.',
+      'Switching from the larger, later reward to the smaller, sooner one as both get closer in time.'],
+    learn:'A switch in choice between a smaller-sooner and a larger-later reward as both draw nearer: people choose $60 in 13 months over $50 in 12 months, but $50 today over $60 in a month, although both pairs differ by one month and $10. It is predicted by hyperbolic but not exponential discounting and explains planning to diet next week and the appeal of commitment devices; pigeons show it too (Rachlin and Green, 1972). The term is also used for other inconsistencies, such as between choosing and pricing gambles.' },
+
+  { id:'ultimatum_game', answer:'Ultimatum game', aliases:['ultimatum bargaining game','ultimatum bargaining','ultimatum task','ultimatum'], cat:'decision', unit:'L11', source:'Lecture 11 (why do people reject free money?)',
+    clues:[
+      'Henrich and colleagues (2001) ran it in 15 small-scale societies and found typical offers ranging from roughly a quarter of the stake among the Machiguenga of Peru to half or more among Lamalera whale hunters.',
+      'In a food version of it, chimpanzees accepted any nonzero offer of raisins, behaving as the self-interested model predicts (Jensen, Call and Tomasello, 2007).',
+      'In the lecture, offers around 20% of the pot were rejected about half the time, more often from a person than from a computer, and unfair offers activated the anterior insula (Sanfey et al., 2003).',
+      'The prisoner\'s dilemma has two players choose at once whether to cooperate; in this game one player moves first, and the other can take the offer or refuse it at a cost to both.',
+      'The two-player bargaining task in which a proposer offers a split of money and a responder either accepts it or rejects it so that both get nothing.'],
+    learn:'A two-player economic game (Güth, Schmittberger and Schwarze, 1982): a proposer offers a split of a sum, and a responder accepts it or rejects it, in which case both get nothing. Self-interest predicts minimal offers and acceptance of any amount, but proposers usually offer 30 to 50% and offers around 20% are rejected about half the time. Unfair offers activate the anterior insula (Sanfey et al., 2003), and disrupting the right dlPFC increases acceptance of unfair offers (Knoch et al., 2006).' },
+
+  { id:'anterior_insula', answer:'Anterior insula', aliases:['insula','insular cortex','anterior insular cortex','insular lobe'], cat:'anatomy', unit:'L11', source:'Lecture 11 (why do people reject free money?)', lab:'Cortex_Explorer.html',
+    clues:[
+      'It and the front of the cingulate gyrus hold most of the brain\'s von Economo neurons, large spindle-shaped cells that frontotemporal dementia destroys early.',
+      'Its activity rises when shoppers see prices that seem too high, and that activity goes with deciding not to buy (Knutson et al., 2007).',
+      'In the lecture, unfair ultimatum offers activated it, and people with more activity here rejected more offers (Sanfey et al., 2003); slot-machine near-misses activated it too.',
+      'The dorsolateral prefrontal cortex lets people override self-interest to reject unfair offers; this region registers how bad the unfairness feels.',
+      'The front part of the cortex folded deep inside the lateral sulcus, active in disgust, pain and bodily feelings.'],
+    learn:'The front part of the insula, the cortex folded inside the lateral (Sylvian) sulcus. It represents the body\'s internal state (interoception) and is active in pain, disgust and emotional awareness (Craig, 2009). Unfair ultimatum-game offers activate it, and people with stronger responses reject more offers (Sanfey et al., 2003); it also responds to gambling near-misses (Clark et al., 2009) and to excessive prices (Knutson et al., 2007). The dlPFC, by contrast, is needed to act on unfairness by rejecting (Knoch et al., 2006).' },
+
+  { id:'divisive_normalization', answer:'Divisive normalization', aliases:['normalization','normalization model','divisive normalisation','response normalization'], cat:'neuron', unit:'L11', source:'Lecture 11 (how do neurons code value in context?)',
+    clues:[
+      'David Heeger proposed it in 1992 to explain responses in cat visual cortex, and Carandini and Heeger (2012) argued that it is a canonical computation used throughout the brain.',
+      'It explains why a visual neuron\'s response saturates at high contrast and is suppressed by stimuli it does not itself prefer, while its preferred orientation stays the same.',
+      'In the lecture, LIP neurons fired less for one target as the value of the other target rose, so values are coded relative to what else is on offer (Louie, Grattan and Glimcher, 2011).',
+      'A reference point makes value relative to where you stand; this makes a neuron\'s value signal relative to the summed value of all the options on offer.',
+      'The computation in which a neuron\'s response is divided by a constant plus the summed activity of its neighbors, so values are coded relative to context.'],
+    learn:'A canonical neural computation (Heeger, 1992; Carandini and Heeger, 2012) in which each neuron\'s response is divided by a constant plus the summed activity of a pool of neurons, keeping responses within a limited firing range. Applied to value, it makes neural value signals relative to the options on offer: parietal neurons respond less to a target as the other target\'s value rises (Louie et al., 2011). It predicts that a third option can impair choices between the best two, but a preregistered replication found no such effect (Gluth et al., 2020).' },
+
+  /* ---------------------------- LECTURE 12 ---------------------------- */
+  { id:'mind_body_problem', answer:'Mind-body problem', aliases:['mind-brain problem','mind and body problem','mind-body relationship','mind-body question'], cat:'consciousness', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'In 1643 Princess Elisabeth of Bohemia pressed Descartes on it, asking how a soul that only thinks could set flesh and bone in motion.',
+      'Interactionism, Leibniz\'s parallelism and Malebranche\'s occasionalism were rival 17th-century answers to it, disagreeing about whether the two sides affect each other causally.',
+      'In the lecture, it set one side, subjective and observable only from the first-person viewpoint, against another, objective and observable empirically and externally.',
+      'The hard problem asks why any physical process is accompanied by experience; this older, broader puzzle asks how conscious mental life relates to the physical organism at all.',
+      'The philosophical question of how conscious, subjective experience is related to the physical brain, and where consciousness is located in the physical world.'],
+    learn:'The question of how the mind (conscious, subjective, observable only from the first-person viewpoint) is related to the body and brain (physical, objective, observable from outside), and where consciousness fits in the physical world. Descartes made it famous with his substance dualism; dualism, idealism, materialism and neutral monism are rival answers. Chalmers\'s hard problem is its sharpest modern form.' },
+
+  { id:'thomas_nagel', answer:'Thomas Nagel', aliases:['Nagel'], cat:'history', unit:'L12', source:'Lecture 12 (what is it like to be a bat?)',
+    clues:[
+      'This philosopher\'s 1986 book "The View from Nowhere" asked how one person can combine a subjective standpoint with an objective view of a world that includes himself.',
+      'His 2012 book "Mind and Cosmos" argued that the materialist neo-Darwinian conception of nature is almost certainly false, partly because it cannot account for consciousness.',
+      'In the lecture, his 1974 essay argued that we could study an echolocating animal\'s sonar completely and still not know what it is like for that animal.',
+      'David Chalmers named the hard problem in the 1990s; this American philosopher made a similar point two decades earlier with an animal that senses the world by sonar.',
+      'The philosopher whose 1974 essay "What Is It Like to Be a Bat?" argued that an organism is conscious if there is something it is like to be that organism.'],
+    learn:'American philosopher (born 1937) whose essay "What Is It Like to Be a Bat?" (1974) gave a widely cited definition of consciousness: an organism has conscious mental states if and only if there is something it is like to be that organism. We could learn everything about a bat\'s echolocation and still not know what it is like for the bat, so objective, third-person science seems to leave out the subjective point of view. In that essay he did not claim that physicalism is false, only that we lack the concepts to understand how it could be true; in Mind and Cosmos (2012) he went further.' },
+
+  { id:'phenomenal_consciousness', answer:'Phenomenal consciousness', aliases:['P-consciousness','phenomenal experience','phenomenality','phenomenal'], cat:'consciousness', unit:'L12', source:'Lecture 12 (two kinds of consciousness)',
+    clues:[
+      'Block (2007) argued that it overflows what we can report, citing Sperling\'s 1960 finding that people feel they see a whole array of 12 letters but can name only about four.',
+      'Block\'s example of it without access: deep in conversation, you have been hearing a pneumatic drill outside for some time but notice it only at noon.',
+      'In the lecture, experiments were said to measure its partner concept, while the puzzle lies in this one; integrated information theory was described as a theory of it.',
+      'Access consciousness is information available for reasoning, report and the control of action; this is what an experience is like from the inside.',
+      'Ned Block\'s term for subjective experience itself, what it is like to be in a state, such as the redness of red or the ache of a headache.'],
+    learn:'Ned Block\'s (1995) term for experience itself: a state is phenomenally conscious when there is something it is like to be in it, such as seeing the redness of red or feeling the ache of a headache. He contrasted it with access consciousness, the availability of information for reasoning, report and action. Because experiments depend on reports, they measure access; whether experience can overflow what we can access is debated (Block, 2007; Cohen and Dennett, 2011). In Block\'s terms, integrated information theory aims at phenomenal consciousness and global workspace theory at access.' },
+
+  { id:'access_consciousness', answer:'Access consciousness', aliases:['access','access-conscious'], cat:'consciousness', unit:'L12', source:'Lecture 12 (two kinds of consciousness)',
+    clues:[
+      'Block imagined a "superblindsighter" who prompts himself to guess about his blind field and then uses that content freely in thought and speech: a hypothetical case of this without experience.',
+      'Unlike its partner concept, it is functional: defined entirely by what a state does in the system\'s information processing, not by how the state feels.',
+      'In the lecture, every experiment measures this kind, because the sign that a person saw something is usually a report, and global workspace theory is, at heart, a theory of it.',
+      'Phenomenal consciousness is what an experience is like from the inside; this is the availability of information for reasoning, report and the control of action.',
+      'Ned Block\'s term for information that is available for use in reasoning, in speech and in guiding action, as opposed to what an experience feels like.'],
+    learn:'Ned Block\'s (1995) term for the availability of information for use in reasoning and for rationally guiding speech and action. It is a functional notion, defined by what a state does, in contrast with phenomenal consciousness, what an experience is like. Because experiments need some sign that a person saw something, usually a report, they measure access. In Block\'s terms, global neuronal workspace theory, in which broadcast makes information available to the whole brain, is a theory of access.' },
+
+  { id:'marys_room', answer:'Mary\'s room', aliases:['knowledge argument','Mary the color scientist','Mary\'s room thought experiment','Mary'], cat:'consciousness', unit:'L12', source:'Lecture 12 (thought experiment: Mary\'s room)',
+    clues:[
+      'The 1982 paper that introduced it opened with a different case, Fred, who sees two distinct colors (red1 and red2) where everyone else sees a single shade of red.',
+      'The "ability hypothesis" reply (Lewis, Nemirow) says that what is gained is only new abilities, to recognize, imagine and remember a color, not knowledge of a new fact.',
+      'In the lecture, the class voted on its question; its author, Frank Jackson, later rejected his own argument and became a physicalist.',
+      'Nagel\'s bat argues that science cannot tell us what another creature\'s experience is like; this imagines a scientist who knows every physical fact about color vision yet has never seen red.',
+      'Frank Jackson\'s thought experiment in which a color scientist raised in a black-and-white environment sees a red tomato for the first time: does she learn anything?'],
+    learn:'Frank Jackson\'s (1982) knowledge argument. Mary knows every physical fact about color vision (cones, wavelengths, V4) but has lived all her life in a black-and-white room. When she is released and sees a red tomato, does she learn something new? If she does (what red looks like), then the physical facts were not all the facts, and physicalism is false. Replies include the ability hypothesis (she gains abilities, not facts) and Dennett\'s claim that someone who truly knew everything physical would not be surprised; Jackson himself later became a physicalist.' },
+
+  { id:'dualism', answer:'Dualism', aliases:['substance dualism','Cartesian dualism','mind-body dualism','dualist'], cat:'consciousness', unit:'L12', source:'Lecture 12 (philosophical theories of consciousness)',
+    clues:[
+      'Gilbert Ryle ridiculed its Cartesian form in 1949 as "the dogma of the Ghost in the Machine."',
+      'Its classic difficulty is interaction: how could something non-physical cause events in the brain without violating the conservation of energy?',
+      'In the lecture, it was the alternative to the three monist theories, and its supporters fall within the 32.1% of philosophers in the 2020 PhilPapers survey who accepted or leaned toward non-physicalism.',
+      'Neutral monism says one kind of stuff, neither mental nor physical, underlies both; this says there are two fundamentally different kinds of stuff, mental and physical.',
+      'The view, defended by Descartes, that the universe is made of two categorically different kinds of substance, physical and mental.'],
+    learn:'The view that reality contains two fundamentally different kinds of thing: physical matter and mind. In Descartes\'s substance dualism an immaterial mind interacts with the body (he suggested at the pineal gland), which raises the problem of how something non-physical could cause physical events. The monist views in the lecture reject it: idealism says everything is mental, materialism (physicalism) that everything is physical, and neutral monism that both arise from something more basic.' },
+
+  { id:'idealism', answer:'Idealism', aliases:['metaphysical idealism','subjective idealism','idealist'], cat:'consciousness', unit:'L12', source:'Lecture 12 (philosophical theories of consciousness)',
+    clues:[
+      'George Berkeley defended a version of it in 1710, summed up as "to be is to be perceived" (esse est percipi).',
+      'Its versions differ on whether reality is many minds and their perceptions, God\'s among them (Berkeley), or one all-inclusive experience, the Absolute (Bradley).',
+      'In the lecture, it argues that nobody has ever seen the world as it is in itself, and that all that actually exists is our perceptions and mental experiences.',
+      'Materialism says the universe is fundamentally only physical; this monist view says it is fundamentally only mental, which leaves the problem of where to place physical matter.',
+      'The monist theory that the universe is fundamentally made only of mental substance, so that physical matter exists only as perceptions.'],
+    learn:'The monist view that reality is fundamentally mental: all that exists are minds and their experiences, and physical objects are constructions out of perceptions (Berkeley\'s "to be is to be perceived"). It starts from the point that we never observe the world as it is in itself, only our perceptions of it. In the lecture its fatal problem is where to place physical matter, just as materialism\'s is where to place consciousness; neutral monism tries to avoid both.' },
+
+  { id:'materialism', answer:'Materialism', aliases:['physicalism','materialist','physicalist','materialist monism','physicalist monism'], cat:'consciousness', unit:'L12', source:'Lecture 12 (philosophical theories of consciousness)',
+    clues:[
+      'Otto Neurath and Rudolf Carnap of the Vienna Circle coined its now-preferred synonym in the early 1930s.',
+      'Its identity-theory version (Place, 1956; Smart, 1959) says each type of mental state simply is a type of brain process, as lightning is an electrical discharge.',
+      'In the lecture, 51.9% of philosophers accepted or leaned toward it in the 2020 PhilPapers survey, and Patricia Churchland suggested consciousness may go the way of caloric fluid.',
+      'Idealism says the universe is fundamentally only mental; this monist view says it is fundamentally only physical, which leaves the problem of where to place consciousness.',
+      'The monist theory that the universe is fundamentally made only of physical substance, so that the mind is something the brain does.'],
+    learn:'The monist view, also called physicalism, that reality is fundamentally physical, so that mental states are physical states or processes of the brain. It is the majority view among philosophers (51.9% accepted or leaned toward physicalism in the 2020 PhilPapers Survey) and the working assumption of most neuroscience. In the lecture its central difficulty is where to place consciousness; eliminativists such as Patricia Churchland (1988) suggest the concept may one day be discarded, like "caloric fluid."' },
+
+  { id:'neutral_monism', answer:'Neutral monism', aliases:[], cat:'consciousness', unit:'L12', source:'Lecture 12 (philosophical theories of consciousness)',
+    clues:[
+      'Bertrand Russell embraced it in "The Analysis of Mind" (1921), building on William James\'s "pure experience" and Ernst Mach\'s sensations.',
+      'On this view, the same underlying elements count as mental when organized one way and as physical when organized another, so neither kind of thing is basic.',
+      'In the lecture, it starts from the claim that idealism (where to place physical matter?) and materialism (where to place consciousness?) both have fatal problems.',
+      'Dualism says reality contains two kinds of substance, mental and physical; this says it contains one kind that is itself neither.',
+      'The view that the universe is fundamentally made of a single kind of stuff that is neither mental nor physical, something deeper than either.'],
+    learn:'The view that reality is made of one kind of stuff that is neither mental nor physical; mind and matter are two ways of organizing or describing the same neutral elements. Its best-known defenders were Ernst Mach, William James and Bertrand Russell. In the lecture it was the answer to the "fatal problems" of the other monisms: idealism cannot place physical matter, and materialism cannot place consciousness. It differs from dualism, which posits two fundamental substances.' },
+
+  { id:'hard_problem', answer:'Hard problem of consciousness', aliases:['hard problem','Chalmers\'s hard problem'], cat:'consciousness', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'A young Australian philosopher introduced it at a 1994 conference in Tucson, Arizona, and set it out in a 1995 paper, contrasting it with questions about cognitive functions.',
+      'Responses to it range from illusionism, which says it rests on a mistake, to panpsychism, which makes experience a basic feature of all matter.',
+      'In the lecture, 62.4% of 998 philosophers in the 2020 PhilPapers survey said it exists, though most are physicalists; the slide added that no progress has ever been made on it.',
+      'The easy problems ask how the brain carries out cognitive functions such as attention, memory and report; this asks why any physical process should produce subjective experience at all.',
+      'David Chalmers\'s name for the question of how and why any physical thing, such as a brain, produces subjective experience at all.'],
+    learn:'David Chalmers\'s (1995) name for the question of how and why physical processes in the brain give rise to subjective experience at all. He contrasted it with the "easy problems" of explaining cognitive functions such as discrimination, attention and report, which can be solved by finding the mechanisms that perform them. In the 2020 PhilPapers Survey, 62.4% of philosophers accepted or leaned toward the view that there is a hard problem, although most are physicalists (Bourget and Chalmers, 2023).' },
+
+  { id:'easy_problems', answer:'Easy problems of consciousness', aliases:['easy problems','easy problem of consciousness'], cat:'consciousness', unit:'L12', source:'Lecture 12 (David Chalmers: easy problems and the hard problem)',
+    clues:[
+      'Their original 1995 list included explaining how a system discriminates and categorizes stimuli, reports its internal states, focuses attention, controls behavior and differs between waking and sleep.',
+      'Their name is relative: their author admitted that getting the details right would probably take a century or two of difficult empirical work.',
+      'In the lecture, these ask how cognitive processes arise from physical things and events in the brain, and cognitive neuroscience makes lots of progress on them.',
+      'The hard problem asks why physical processing is accompanied by subjective experience at all; these ask how the brain performs functions such as attention, memory and report.',
+      'Chalmers\'s name for the questions of how the brain performs cognitive functions, which can be answered by finding mechanisms, as opposed to explaining experience itself.'],
+    learn:'Chalmers\'s (1995) term for questions about how the brain performs cognitive functions: discriminating stimuli, integrating information, reporting mental states, focusing attention, controlling behavior, and the difference between waking and sleep. They are "easy" only in principle, because each is answered by finding the mechanism that performs the function, even if that takes a century or two of work, as Chalmers himself allowed. The hard problem is what remains once all of them are solved: why that processing is accompanied by experience.' },
+
+  { id:'david_chalmers', answer:'David Chalmers', aliases:['Chalmers','David J. Chalmers'], cat:'history', unit:'L12', source:'Lecture 12 (David Chalmers: easy problems and the hard problem)',
+    clues:[
+      'With Andy Clark he wrote "The Extended Mind" (1998), arguing that a notebook a person relies on can be part of that person\'s memory.',
+      'In The Conscious Mind (1996) he argued that a zombie twin, physically identical to you but with no experience, is conceivable, so consciousness is not fixed by physics.',
+      'In the lecture, the 2020 survey in which 62.4% of philosophers said there is a hard problem came from his 2023 paper with Bourget.',
+      'Thomas Nagel asked what it is like to be a bat in 1974; this Australian philosopher later split the study of consciousness into easy problems and a hard one.',
+      'The philosopher who posed the hard problem of consciousness: why physical processing in the brain is accompanied by subjective experience at all.'],
+    learn:'Australian philosopher (born 1966) who introduced the hard problem of consciousness (1995): why physical processing is accompanied by subjective experience at all, as opposed to the easy problems of explaining cognitive functions. In "The Conscious Mind" (1996) he argued from the conceivability of zombies that consciousness is not fixed by the physical facts. With David Bourget he runs the PhilPapers Surveys of philosophers\' views, and in 2023 he won a 25-year bet with Christof Koch over the neural correlates of consciousness.' },
+
+  { id:'qualia', answer:'Qualia', aliases:['quale','raw feels','phenomenal qualities','phenomenal properties','qualitative character'], cat:'consciousness', unit:'L12', source:'Lecture 12 (the neuroscientist\'s approach to consciousness)',
+    clues:[
+      'C. S. Peirce introduced the singular form of the word into philosophy in 1866, and Frank Jackson put it in the title of the 1982 paper that introduced Mary\'s room.',
+      'Dennett argued in 1988 that they do not exist as philosophers define them: ineffable, intrinsic, private and directly apprehensible properties of experience.',
+      'In the lecture, Crick and Koch (1990) said these were "best left on one side" so that neuroscience could look for correlates first.',
+      'Phenomenal consciousness is the overall fact that there is something it is like to be in a state; these are the particular felt properties that make up what it is like.',
+      'The subjective, felt properties of individual experiences, such as the way red looks or coffee tastes to you.'],
+    learn:'The subjective, felt qualities of experience (singular: quale), such as the way red looks or a headache hurts. They are what make the hard problem hard: knowledge arguments such as Mary\'s room claim they are left out of a complete physical description (Jackson, 1982). Crick and Koch (1990) set them "on one side" so that neuroscience could look for correlates first, while Dennett (1988) argued that qualia, as philosophers define them, do not exist.' },
+
+  { id:'ncc', answer:'Neural correlates of consciousness', aliases:['NCC','neural correlate of consciousness','neuronal correlates of consciousness','neuronal correlate of consciousness'], cat:'consciousness', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'In 1998 Christof Koch bet the philosopher David Chalmers a case of wine that they would be clearly identified within 25 years; at a 2023 meeting in New York, he paid up.',
+      'Activity that comes before an experience (prerequisites) or after it (consequences, such as report) can masquerade as them, warned Aru, Bachmann, Singer and Melloni (2012).',
+      'In the lecture, they were split into content-specific ones (the substrate of seeing a face, for which FFA is a candidate) and the full set, which underlies any experience at all.',
+      'The hard problem asks why brain activity is accompanied by experience at all; these are what neuroscientists look for instead, the brain activity that goes with specific experiences.',
+      'The minimal brain activity sufficient for a specific conscious experience, sought by comparing the brain when the same stimulus is and is not consciously perceived.'],
+    learn:'The minimum neural mechanisms jointly sufficient for a specific conscious experience (Koch et al., 2016). Crick and Koch (1990) proposed leaving qualia aside and finding them by comparing brain activity when the same stimulus is and is not experienced, as in binocular rivalry or blindsight. Content-specific NCC underlie a particular content (FFA is a candidate for faces); the full NCC underlie experience in general. They must be separated from the prerequisites and consequences of experience, such as report (Aru et al., 2012).' },
+
+  { id:'motion_induced_blindness', answer:'Motion-induced blindness', aliases:['MIB'], cat:'vision', unit:'L12', source:'Lecture 12 (keep your eyes on the center)',
+    clues:[
+      'Yoram Bonneh, Alexander Cooperman and Dov Sagi described it in Nature in 2001, in observers with normal vision.',
+      'Its cause is still debated: candidates include competition between the targets and the moving pattern, neural adaptation, and perceptual filling-in.',
+      'In the lecture\'s demo, after 10 to 20 s of fixating a white dot amid a rotating array of blue crosses, yellow dots vanished and came back, though they never left the screen.',
+      'Binocular rivalry pits a different image in each eye against the other; in this, stationary targets seen by both eyes simply vanish while a moving pattern surrounds them.',
+      'The illusion in which stationary, physically constant dots repeatedly disappear from awareness when superimposed on a moving background pattern.'],
+    learn:'A visual illusion in which salient, stationary targets superimposed on a moving pattern (for example yellow dots on a rotating array of blue crosses) disappear from awareness for seconds at a time and then return, although they never change (Bonneh, Cooperman and Sagi, 2001). Because the stimulus is constant while experience fluctuates, it is one of the paradigms used to find neural correlates of consciousness, like binocular rivalry and masking. Its mechanism (competition, adaptation or filling-in) is still debated.' },
+
+  { id:'contrastive_analysis', answer:'Contrastive analysis', aliases:['contrastive method','contrastive approach','contrastive paradigm','contrastive design'], cat:'methods', unit:'L12', source:'Lecture 12 (same stimulus, different experience)',
+    clues:[
+      'Bernard Baars named it in his 1988 book "A Cognitive Theory of Consciousness," as a way to treat consciousness as an experimental variable.',
+      'Its weakness is that "seen" and "unseen" trials also differ in what follows, such as deciding and reporting, so consequences of experience can masquerade as its correlates.',
+      'In the lecture, it was called the subtraction logic of Lectures 2 and 3, except that the subtraction is between experiences rather than stimuli.',
+      'Subtraction logic compares conditions that differ in stimulus or task; this keeps the stimulus fixed and compares trials on which it was seen with trials on which it was not.',
+      'The method of finding correlates of consciousness by holding the stimulus constant, letting experience vary (as in rivalry or masking), and comparing seen with unseen trials.'],
+    learn:'Bernard Baars\'s (1988) name for the core method of consciousness science: compare conditions that are matched in stimulus but differ in whether the stimulus is consciously experienced, and treat the brain differences as candidate neural correlates of consciousness. Paradigms include binocular rivalry, masking, threshold stimuli, motion-induced blindness, change blindness and blindsight. It is subtraction logic applied to experiences; because seen trials also involve report, no-report paradigms are used to separate experience from its consequences.' },
+
+  { id:'binocular_rivalry', answer:'Binocular rivalry', aliases:['rivalry','binocular rivalry paradigm'], cat:'vision', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'Charles Wheatstone gave the first clear account of it in English in 1838, in the paper that introduced his mirror stereoscope.',
+      'Levelt (1965) held that strengthening one eye\'s image mainly shortens the other image\'s dominance periods, a rule later shown to hold only over a limited range.',
+      'In the lecture, with a face shown to one eye and a house to the other, FFA activity rose when the face was seen and PPA activity when the house was, though the display never changed (Tong et al., 1998).',
+      'Motion-induced blindness makes stationary dots vanish behind a moving pattern; in this, two different images, one shown to each eye, take turns being seen.',
+      'The alternation in perception that occurs when each eye is shown a different image, so that experience switches every few seconds while the stimulus stays the same.'],
+    learn:'When the two eyes view different images (for example a face and a house), perception alternates between them every few seconds instead of blending them. Because the stimulus stays constant while experience changes, it is a key paradigm for finding neural correlates of consciousness: FFA and PPA activity follows the image that is seen (Tong et al., 1998), and the share of neurons that track the percept rises from about 18% in V1/V2 to about 90% in inferior temporal cortex (Leopold and Logothetis, 1996; Sheinberg and Logothetis, 1997).' },
+
+  { id:'it_cortex', answer:'Inferior temporal cortex', aliases:['IT','IT cortex','inferotemporal cortex','inferior temporal','inferotemporal','ITC','inferior temporal gyrus'], cat:'anatomy', unit:'L12', source:'Lecture 12 (which neurons follow the experience?)', lab:'Cortex_Explorer.html',
+    clues:[
+      'Charles Gross and colleagues (1972) described a cell here that fired best to the shadow of a monkey\'s hand, a claim long met with skepticism.',
+      'Neurons here have large receptive fields, often covering both sides of the visual field, and respond to complex objects and faces with some tolerance to changes in size and position.',
+      'In the lecture\'s rivalry recordings, about 90% of neurons here followed the monkey\'s reported percept, compared with 18% in V1 and V2.',
+      'Area V4, a middle stage of the ventral stream, had 38% of neurons following the rivalry percept; this region at the end of the ventral stream had most of them doing so.',
+      'The highest purely visual stage of the ventral stream in monkeys, just below the STS, where neurons respond selectively to whole objects and faces.'],
+    learn:'The final, purely visual stage of the ventral stream, on the lower surface of the temporal lobe (in monkeys, below the superior temporal sulcus). Its neurons have large receptive fields and respond selectively to complex objects, hands and faces (Gross et al., 1972). In binocular rivalry, about 90% of neurons in IT and the superior temporal sulcus fired according to the percept the monkey reported, compared with 18% in V1/V2 and 38% in V4 (Leopold and Logothetis, 1996; Sheinberg and Logothetis, 1997): higher ventral areas carry what is seen, not just what is shown.' },
+
+  { id:'no_report_paradigm', answer:'No-report paradigm', aliases:['no-report','no-report design','no-report approach','report-free paradigm'], cat:'methods', unit:'L12', source:'Lecture 12 (seeing, or reporting?)',
+    clues:[
+      'Tsuchiya, Wilke, Frässle and Lamme championed these in a 2015 review as a way to extract the true correlates of consciousness.',
+      'Some designs show a shape while people do an unrelated task and ask about it only once, at the very end of the session.',
+      'In the lecture, this approach read the rivalry percept from the eyes, and frontal activation at switches largely vanished while occipital and parietal activity remained (Frässle et al., 2014).',
+      'Contrastive analysis compares seen and unseen trials but usually asks people what they saw; this drops that request, so activity tied to reporting cannot pose as a correlate of experience.',
+      'Experiments that infer what a participant experiences from involuntary measures, such as eye movements, instead of asking, to separate the correlates of experience from those of report.'],
+    learn:'Designs in which participants do not report what they perceive; experience is inferred instead from involuntary measures such as optokinetic nystagmus (eye movements that follow perceived motion) or pupil size. They address the worry that activity on "seen" trials reflects deciding and reporting rather than experience (Aru et al., 2012). In binocular rivalry, frontal activation at perceptual switches largely disappeared without report while occipital and parietal activity remained (Frässle et al., 2014), though monkey prefrontal neurons still tracked the percept (Kapoor et al., 2022).' },
+
+  { id:'blindsight', answer:'Blindsight', aliases:['blind sight'], cat:'lesion', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'Lawrence Weiskrantz and colleagues put its name into print in 1974; Pöppel, Held and Frost had reported the first cases a year earlier, in patients with brain wounds.',
+      'It is thought to depend on routes that bypass V1: from the retina to the superior colliculus and pulvinar, or from the LGN directly to area MT.',
+      'In the lecture, patient DB, who reported seeing nothing in part of his visual field, could point to targets there and tell orientations apart well above chance when asked to guess.',
+      'Hemispatial neglect is a failure to attend to one side of space after parietal damage; this is above-chance responding to stimuli a patient denies seeing, after damage to V1.',
+      'The ability of some patients with damage to primary visual cortex to point to or discriminate stimuli in the part of the visual field where they report seeing nothing.'],
+    learn:'Residual visual ability in a part of the visual field blinded by damage to primary visual cortex: patients deny seeing a stimulus but, when forced to guess, can point to it or discriminate its orientation or shape well above chance (Weiskrantz et al., 1974). Patient TN, blind after losing V1 on both sides, walked a cluttered corridor without collisions (de Gelder et al., 2008). It probably relies on pathways that bypass V1, and it dissociates visually guided behavior from visual experience; whether it is fully unconscious or degraded vision with low confidence is debated.' },
+
+  { id:'patient_tn', answer:'Patient TN', aliases:['TN','T.N.'], cat:'history', unit:'L12', source:'Lecture 12 (vision without seeing: blindsight)',
+    clues:[
+      'Before his best-known test, Pegna et al. (2005) found that he guessed the emotional expressions of faces he could not see above chance, with activity in his right amygdala.',
+      'He became cortically blind at 52 when two strokes, 36 days apart, destroyed his primary visual cortex in both hemispheres.',
+      'In the lecture\'s video, he walked down a long corridor with boxes, bins and tripods placed at random, without his cane, and never collided with anything (de Gelder et al., 2008).',
+      'Patient DB lost visual cortex on one side and was blind in half his visual field; this man lost primary visual cortex on both sides and was clinically blind.',
+      'The blindsight patient, a physician blinded by strokes that destroyed V1 in both hemispheres, who was filmed walking an obstacle-filled corridor without collisions.'],
+    learn:'A physician who became clinically blind at age 52 after two strokes destroyed his primary visual cortex in both hemispheres. Asked to walk down a long corridor without his cane, he weaved around boxes, bins and tripods placed at random and never collided with them (de Gelder et al., 2008). He could also guess the emotional expressions of faces he could not see (Pegna et al., 2005). His case is one of the most striking demonstrations of blindsight: vision guiding behavior without visual experience, probably through pathways that bypass V1.' },
+
+  { id:'vegetative_state', answer:'Vegetative state', aliases:['unresponsive wakefulness syndrome','UWS','persistent vegetative state','PVS','VS','permanent vegetative state','vegetative'], cat:'lesion', unit:'L12', source:'Lecture 12 (disorders of consciousness)',
+    clues:[
+      'Bryan Jennett and Fred Plum named it in a 1972 Lancet paper, borrowing a dictionary sense of a word: an organic body capable of growth but devoid of sensation and thought.',
+      'A European task force proposed renaming it in 2010 with a neutral, descriptive name, because the old one sounded pejorative.',
+      'In the lecture, careful re-examination found signs of awareness in about 4 in 10 people given this diagnosis (17 of 40 and 18 of 44 patients).',
+      'Coma means eyes closed and impossible to wake; in this condition the eyes open and sleep-wake cycles return, but there is still no sign of awareness.',
+      'A disorder of consciousness in which a patient is awake, with eyes open and sleep-wake cycles, but shows no behavioral sign of awareness.'],
+    learn:'A disorder of consciousness, named by Jennett and Plum (1972), in which patients have emerged from coma (eyes open, sleep-wake cycles) but show no behavioral sign of awareness of themselves or their surroundings: wakefulness without awareness. A European task force proposed the neutral name unresponsive wakefulness syndrome (Laureys et al., 2010). Careful re-examination finds signs of awareness in about 40% of patients given this diagnosis (Andrews et al., 1996; Schnakers et al., 2009), and some can follow commands with brain activity alone (Owen et al., 2006).' },
+
+  { id:'minimally_conscious_state', answer:'Minimally conscious state', aliases:['MCS','minimally conscious'], cat:'lesion', unit:'L12', source:'Lecture 12 (disorders of consciousness)',
+    clues:[
+      'Giacino and colleagues defined it in 2002; it was later split into plus and minus subtypes by whether signs of language, such as following commands, appear (Bruno et al., 2011).',
+      'Its diagnosis requires definite, reproducible evidence of awareness of self or surroundings, such as visual pursuit, following simple commands, yes-no responses or intelligible words.',
+      'In the lecture, careful testing with the Coma Recovery Scale-Revised showed that 18 of 44 patients diagnosed as vegetative actually belonged in this category (Schnakers et al., 2009).',
+      'In the vegetative state there is no sign of awareness at all; in this condition there are real but inconsistent signs, like following a command now and then or tracking a mirror with the eyes.',
+      'The condition, after severe brain injury, in which a patient shows limited, inconsistent but definite behavioral signs of awareness.'],
+    learn:'A disorder of consciousness in which a severely brain-injured patient shows "minimal but definite behavioral evidence of self or environmental awareness" (Giacino et al., 2002), such as following simple commands now and then, yes/no responses, intelligible words or tracking a mirror with the eyes. Because the signs are inconsistent, repeated careful testing is needed: 18 of 44 patients diagnosed as vegetative met its criteria (Schnakers et al., 2009). Unlike the vegetative state, some awareness is present; unlike locked-in syndrome, awareness itself is impaired.' },
+
+  { id:'locked_in_syndrome', answer:'Locked-in syndrome', aliases:['locked-in','LIS','locked-in state','pseudocoma'], cat:'lesion', unit:'L12', source:'Lecture 12 (disorders of consciousness)',
+    clues:[
+      'Plum and Posner named it in 1966; the French editor Jean-Dominique Bauby later dictated a memoir, "The Diving Bell and the Butterfly" (1997), by blinking his left eyelid.',
+      'It usually results from damage to the ventral pons that interrupts the corticospinal and corticobulbar tracts, sparing vertical eye movements and blinking.',
+      'In the lecture, it was placed with alert waking at the top right of the wakefulness-awareness plot, because it is a disorder of movement, not of consciousness.',
+      'In the vegetative state, a patient is awake but shows no awareness; in this condition, the patient is fully awake and aware but almost completely paralyzed.',
+      'A condition in which a fully conscious person cannot move or speak, often except for eye movements and blinks, usually after a brainstem stroke.'],
+    learn:'A condition in which a person is awake and aware but almost completely paralyzed, unable to speak or move the limbs, usually because damage to the ventral pons interrupts the descending motor tracts. Vertical eye movements and blinking are usually spared and can be used to communicate (Jean-Dominique Bauby dictated a memoir by blinking). It is a disorder of movement, not of consciousness, but it can be mistaken for a vegetative state; brain-computer interfaces are being developed so that patients can communicate.' },
+
+  { id:'mental_imagery_paradigm', answer:'Mental imagery paradigm', aliases:['tennis imagery task','tennis imagery paradigm','tennis task','tennis paradigm','imagery paradigm','mental imagery task','motor imagery task','tennis and house tasks','tennis and navigation tasks'], cat:'methods', unit:'L12', source:'Lecture 12 (can a brain answer when the body cannot?)',
+    clues:[
+      'Cruse et al. (2011) adapted it for bedside EEG, asking patients to imagine moving a hand or their toes, and reported responses in 3 of 16 vegetative patients, a claim later disputed.',
+      'Its logic is that sustained, task-specific activity on command requires understanding and intention, so a positive result is strong evidence of awareness, but a negative one does not show its absence.',
+      'In the lecture, a woman diagnosed as vegetative activated the SMA when asked to imagine playing tennis and the parahippocampal gyrus when asked to imagine walking through her house (Owen et al., 2006).',
+      'Locked-in patients answer questions with blinks or eye movements; this lets a patient with no reliable movement answer with brain activity alone, tennis for yes and house for no.',
+      'The fMRI method for detecting covert awareness in unresponsive patients by asking them to imagine playing tennis or walking through their home and looking for the matching activity.'],
+    learn:'A method for detecting awareness without behavior: an unresponsive patient in an fMRI scanner is asked, in 30-s blocks, to imagine playing tennis (activating the supplementary motor area) or walking through their home (activating the parahippocampal gyrus and parietal and premotor cortex). A woman diagnosed as vegetative showed the same pattern as healthy volunteers (Owen et al., 2006); of 54 patients, 5 responded and one answered yes/no questions with it (Monti et al., 2010). A positive result is strong evidence of awareness; a negative result is not evidence of its absence.' },
+
+  { id:'gnw', answer:'Global neuronal workspace theory', aliases:['GNW','GNWT','global neuronal workspace','global workspace theory','GWT','global workspace','global workspace model','neuronal workspace theory','workspace theory'], cat:'consciousness', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'Its proponents tied it to pyramidal cells in cortical layers 2 and 3 whose long-range axons link distant areas, especially prefrontal, cingulate and parietal cortex (Dehaene, Kerszberg and Changeux, 1998).',
+      'It grew out of Baars\'s 1988 theater model, in which a spotlight on a stage broadcasts its contents to an audience of unconscious specialists.',
+      'In the lecture, specialists work in parallel and unconsciously until a strong signal ignites a frontal-parietal network, and the content is then broadcast to the whole brain for report, memory and planning.',
+      'Integrated information theory ties experience to irreducible cause-effect structure peaking in a posterior hot zone; this ties it to late broadcast from prefrontal and parietal cortex, which Block would classify as a theory of access.',
+      'The theory that a content becomes conscious when it ignites a network of long-range cells in prefrontal and parietal cortex and is broadcast across the brain for report and planning.'],
+    learn:'A theory, developed from Baars\'s (1988) global workspace model by Dehaene, Kerszberg and Changeux (1998), holding that information becomes conscious when it "ignites" a network of neurons with long-range connections, especially in prefrontal and parietal cortex, and is broadcast across the brain for report, memory and planning. Its proposed signatures are late (from about 300 ms), all-or-none activity, the P3 wave and long-distance synchrony (Dehaene and Changeux, 2011). In Block\'s terms it is a theory of access; integrated information theory instead points to a posterior hot zone.' },
+
+  { id:'ignition', answer:'Ignition', aliases:['global ignition','neural ignition','cortical ignition','workspace ignition'], cat:'consciousness', unit:'L12', source:'Lecture 12 (is seeing all or none?)',
+    clues:[
+      'Sergent, Baillet and Dehaene (2005) tracked it in the attentional blink, where the same target was sometimes seen and sometimes missed.',
+      'Its proposed signatures are activity that starts late (about 300 ms), is all-or-none and self-sustaining, and comes with a large P3 wave and long-distance synchrony.',
+      'In the lecture, it explained Del Cul et al. (2007): as the mask delay grew, early activity rose steadily, but activity after 270 ms jumped at the threshold, as seeing did.',
+      'Recurrent processing theory says local feedback in visual cortex is enough for experience; global workspace theory requires this sudden, self-sustaining spread of activity through frontal and parietal cortex.',
+      'In global workspace theory, the sudden, nonlinear activation of a frontal-parietal network when a signal is strong enough, which makes its content conscious.'],
+    learn:'In global neuronal workspace theory, the sudden, all-or-none transition in which a sufficiently strong signal activates a network of long-range neurons in prefrontal and parietal cortex and becomes self-sustaining, broadcasting its content to the whole brain. Its proposed signatures are late (from about 300 ms) nonlinear activity, the P3 wave and long-distance synchrony. In Del Cul et al. (2007), only activity after about 270 ms jumped at the visibility threshold of a masked digit, as seeing did, while earlier components grew gradually.' },
+
+  { id:'backward_masking', answer:'Backward masking', aliases:['visual masking','masking','backward mask','masking paradigm'], cat:'vision', unit:'L12', source:'Lecture 12 (is seeing all or none?)',
+    clues:[
+      'Anthony Marcel (1983) reported that words hidden this way still primed related words, a landmark and much-debated claim of unconscious processing of meaning.',
+      'In its classic pattern version, the shorter the interval between a brief target and the pattern that follows it, the less likely the target is to be seen.',
+      'In the lecture, a digit followed after 16 to 100 ms by letters around its location went from unseen to seen over a narrow range of delays, with a threshold of roughly 40 to 50 ms.',
+      'Binocular rivalry hides one image by pitting it against a different image in the other eye; this hides a brief image by quickly following it with another pattern at or around the same spot.',
+      'Making a briefly flashed stimulus invisible by presenting a second pattern at or around its location a moment later.'],
+    learn:'Reducing the visibility of a brief target by presenting a second stimulus, the mask, at or near its location shortly afterward. Visibility depends on the delay between target and mask: in Del Cul et al. (2007), a digit went from unseen to seen over a narrow range of delays, and only late activity (after about 270 ms) jumped at that threshold, as global workspace theory predicts. Because masked stimuli can still be processed without being seen, it is a key tool for comparing conscious and unconscious processing (Dehaene et al., 2001).' },
+
+  { id:'iit', answer:'Integrated information theory', aliases:['IIT','integrated information theory of consciousness'], cat:'consciousness', unit:'L12', source:'Lecture 12 study guide',
+    clues:[
+      'It grew from the 1998 "dynamic core" hypothesis of Edelman\'s group; in 2023 an open letter signed by 124 researchers called it pseudoscience.',
+      'It starts from axioms about experience (it exists for itself and is specific, unified, definite and structured) and infers what a physical system must be like to have them.',
+      'In the lecture, it implies that a purely feedforward chain has none of the quantity it measures, and that a computer simulating your brain would feel almost nothing (Tononi and Koch, 2015).',
+      'Global neuronal workspace theory ties experience to late broadcast from prefrontal and parietal cortex; this ties it to irreducible cause-effect structure, measured as phi, peaking in a posterior hot zone.',
+      'The theory that a system is conscious to the degree that its whole is more than its parts, quantified as phi, with the brain\'s peak probably in a posterior hot zone.'],
+    learn:'Giulio Tononi\'s theory (2004; version 4.0, Albantakis et al., 2023). It starts from properties every experience has (intrinsic, specific, unified, definite and structured) and asks what physical systems could have them: those with integrated information, written Φ (phi), the degree to which a system\'s cause-effect structure is irreducible to that of its parts. Feedforward systems have Φ = 0, the cerebellum contributes little, and in the brain Φ probably peaks in a posterior hot zone. Unlike global workspace theory, it is a theory of phenomenal consciousness and applies to any physical system.' },
+
+  { id:'phi', answer:'Phi', aliases:['integrated information','big phi','phi value'], cat:'consciousness', unit:'L12', source:'Lecture 12 (integrated information theory)',
+    clues:[
+      'Computing it exactly is intractable for all but tiny systems, because the number of ways to cut a system into parts grows explosively with its size.',
+      'It is found by cutting a system where the cut makes the least difference and asking how much of the whole\'s cause-effect structure is lost.',
+      'In the lecture, a feedforward chain has a value of zero for it, while recurrent, interconnected systems can exceed zero.',
+      'Tononi\'s theory is the whole account of consciousness; this is its central quantity, the amount by which a system\'s cause-effect structure exceeds that of its parts.',
+      'The quantity, named after a Greek letter, that Tononi\'s theory uses to measure how much a system is more than the sum of its parts, and so how conscious it is.'],
+    learn:'The central quantity of integrated information theory, written Φ: how much a system\'s cause-effect structure cannot be reduced to that of its parts, found by cutting the system where the cut makes the least difference. A purely feedforward system has Φ = 0, while recurrent, interconnected systems can have Φ above 0, and IIT identifies the amount of consciousness with it. It can be computed exactly only for very small systems, because the number of possible cuts grows explosively with size.' },
+
+  { id:'posterior_hot_zone', answer:'Posterior hot zone', aliases:['hot zone','posterior cortical hot zone'], cat:'consciousness', unit:'L12', source:'Lecture 12 (front or back?)',
+    clues:[
+      'Koch, Massimini, Boly and Tononi popularized the name in a 2016 review arguing that the minimal brain basis of experience lies mostly outside prefrontal cortex.',
+      'In NREM and REM sleep alike, less slow 1 to 4 Hz activity over it went with dream reports, and in NREM it predicted dreaming in real time (Siclari et al., 2017).',
+      'In the lecture it was where integrated information theory expects phi to peak, and the side of the front-or-back debate backed by stimulation, lesion and dreaming evidence.',
+      'Workspace and higher-order theories stress prefrontal cortex at the front of the brain; this is the rival region toward the back of the cortex.',
+      'A region spanning temporal, parietal and occipital cortex that some theories propose as the main seat of conscious experience.'],
+    learn:'A region of temporal, parietal and occipital cortex proposed as the minimal neural substrate of conscious experience (Koch et al., 2016; Boly et al., 2017). Integrated information theory predicts that integration peaks there, and supporting evidence includes experiences evoked by stimulating posterior cortex, preserved experience after large prefrontal lesions, and dream reports that track reduced slow activity in this zone (Siclari et al., 2017). Others argue that prefrontal cortex also plays a causal role (Odegaard, Knight and Lau, 2017).' },
+
+  { id:'cerebellum', answer:'Cerebellum', aliases:['cerebellar cortex','cerebella','cerebellar'], cat:'anatomy', unit:'L12', source:'Lecture 12 (IIT makes surprising predictions)', lab:'MRI_Explorer.html',
+    clues:[
+      'Jan Evangelista Purkyně described its large, flask-shaped output neurons in 1837.',
+      'Its cortex repeats one crystal-like circuit throughout, and its tiny granule cells are the most numerous neurons in the brain.',
+      'In the lecture, it holds about 69 of the brain\'s 86 billion neurons, yet losing it spares consciousness; IIT says its parallel, feedforward wiring integrates little.',
+      'The cerebral cortex has about 16 billion neurons with dense recurrent connections; this structure has about four times as many, arranged in parallel, largely feedforward modules.',
+      'The structure at the back of the brain, beneath the occipital lobes, that coordinates movement and balance and contains most of the brain\'s neurons.'],
+    learn:'The structure at the back of the brain, beneath the occipital lobes, that coordinates movement, balance and motor learning. It contains about 69 of the brain\'s 86 billion neurons (Azevedo et al., 2009), mostly tiny granule cells, yet damage to it, or even being born without it (Yu et al., 2015), leaves consciousness intact. Integrated information theory explains this by its wiring: many parallel, largely feedforward modules that integrate little, unlike the densely recurrent cerebral cortex.' },
+
+  { id:'recurrent_processing_theory', answer:'Recurrent processing theory', aliases:['recurrent processing','RPT','local recurrence','local recurrent processing','recurrent processing theory of consciousness'], cat:'consciousness', unit:'L12', source:'Lecture 12 (two more theories)',
+    clues:[
+      'Victor Lamme developed it with Pieter Roelfsema around 2000, and argued in 2006 that it implies we can have experiences we are unable to report.',
+      'Its supporters cite a late V1 signal, after about 100 ms, that disappears under anesthesia and when a monkey fails to see a figure (Lamme et al., 1998; Supèr et al., 2001).',
+      'In the lecture, its key evidence was that a TMS pulse over V1, 5 to 45 ms after one over MT, degraded or abolished a moving phosphene (Pascual-Leone and Walsh, 2001).',
+      'Global workspace theory requires broadcast through frontal and parietal cortex; this says feedback within sensory cortex is enough for experience, with frontal areas adding only access and report.',
+      'Lamme\'s theory that a stimulus is experienced when feedback from higher visual areas re-enters earlier ones after the first feedforward sweep.'],
+    learn:'Victor Lamme\'s theory (Lamme and Roelfsema, 2000; Lamme, 2006): a fast feedforward sweep through the visual hierarchy (roughly the first 100 ms) extracts features unconsciously, and experience arises when higher areas feed back to lower ones, that is, local recurrent processing within sensory cortex; widespread recurrence with frontal and parietal cortex adds access and report. Evidence: TMS over V1 5 to 45 ms after TMS over MT disrupted the experience of motion (Pascual-Leone and Walsh, 2001). Unlike global workspace theory, it does not require prefrontal cortex for experience.' },
+
+  { id:'higher_order_theory', answer:'Higher-order theory', aliases:['higher-order theories','HOT','higher-order thought theory','HOT theory','higher-order representation theory'], cat:'consciousness', unit:'L12', source:'Lecture 12 (two more theories)',
+    clues:[
+      'David Rosenthal developed its best-known version from the 1980s on; Lau and Rosenthal (2011) linked it to prefrontal cortex.',
+      'Its proponents treat blindsight as intact sensory processing that is not itself represented by any further state, and is therefore unexperienced.',
+      'In the lecture, its slogan was "conscious means knowing that you see," and its summary row placed experience in prefrontal cortex, when a state is represented as one\'s own.',
+      'Recurrent processing theory says feedback within visual cortex is enough for experience; this says a state is conscious only when another state, probably in prefrontal cortex, represents it.',
+      'The family of theories, associated with Rosenthal and Lau, holding that a mental state is conscious when you are aware of being in it, through a further state that represents it.'],
+    learn:'Theories (Rosenthal; Lau and Rosenthal, 2011) holding that a mental state is conscious when it is represented by a suitable higher-order state, roughly when you are aware of being in it; the first-order sensory state alone is not enough. The higher-order states are thought to depend on prefrontal cortex: theta-burst TMS to dorsolateral prefrontal cortex impaired metacognition without changing accuracy (Rounis et al., 2010), although a replication attempt failed (Bor et al., 2017). On these theories, blindsight is first-order processing without the higher-order state.' },
+
+  { id:'metacognition', answer:'Metacognition', aliases:['metacognitive','metacognitive awareness','metacognitive accuracy','metacognitive sensitivity','metacognitive ability'], cat:'consciousness', unit:'L12', source:'Lecture 12 (two more theories)',
+    clues:[
+      'Developmental psychologist John Flavell coined the term in the 1970s, extending his earlier coinage for the memory-specific version.',
+      'It is often split into monitoring, which reads out the state of your own mental processes, and control, which uses that readout to adjust what you do.',
+      'In the lecture, theta-burst TMS to dorsolateral prefrontal cortex impaired it without changing accuracy (Rounis et al., 2010), though a replication attempt failed (Bor et al., 2017).',
+      'Higher-order theory says a state is conscious when another state represents it; this is the measurable ability to monitor your own perception that its supporters link to prefrontal cortex.',
+      'Thinking about one\'s own thinking; in perception experiments, how well a person\'s confidence or visibility ratings track the accuracy of their own judgments.'],
+    learn:'Knowledge and monitoring of one\'s own cognition, which Flavell (1979) called "knowledge and cognition about cognitive phenomena," often glossed as thinking about thinking. In perception experiments it is measured by how well confidence or visibility ratings track one\'s actual accuracy, separately from accuracy itself. Higher-order theories link it to prefrontal cortex: theta-burst TMS to dorsolateral prefrontal cortex reduced it without changing accuracy (Rounis et al., 2010), although a replication attempt failed (Bor et al., 2017). Blindsight, with above-chance performance but little confidence, dissociates performance from it.' },
+
+  /* ---------------------------- LECTURE 14 ---------------------------- */
+  { id:'polysomnography', answer:'Polysomnography', aliases:['PSG','polysomnogram','sleep study','overnight sleep study'], cat:'methods', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Holland, Dement and Raynal proposed its name in 1974; Rechtschaffen and Kales\'s 1968 manual had already standardized how its records are scored.',
+      'Clinical versions add airflow, breathing effort, blood oxygen, heart rhythm and leg movements, which is how sleep apnea is diagnosed.',
+      'In the lecture, it records at least three signals at once: summed postsynaptic potentials from the cortex, the electrical dipole of the eyes, and chin muscle activity.',
+      'EEG records only the brain\'s electrical activity; this adds recordings of the eyes and muscles so that the stages of sleep can be scored.',
+      'The overnight recording of EEG, EOG and EMG (plus breathing and heart signals) used to score the stages of sleep.'],
+    learn:'An overnight recording of several body signals at once, used to score sleep in 30-s epochs as Wake, N1, N2, N3 or REM. Its core is EEG from the scalp (summed postsynaptic potentials of cortical pyramidal neurons), EOG from beside the eyes (the eyes\' corneo-retinal dipole) and EMG from the chin (muscle activity); clinical studies add breathing, oxygen, heart rate and leg movements. EEG alone cannot reliably tell REM from waking, so the eye and muscle channels are essential.' },
+
+  { id:'eog', answer:'EOG', aliases:['electrooculography','electrooculogram','electro-oculography','electro-oculogram'], cat:'methods', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Elwin Marg named it in 1951, and Geoffrey Arden\'s light-to-dark ratio (1962) made it a clinical test of the retinal pigment epithelium, classically abnormal in Best disease.',
+      'The cornea is electrically positive relative to the back of the eye, so each eyeball is a dipole, and rotating it shifts the voltage at skin electrodes nearby.',
+      'In the lecture, when both eyes moved to one side during REM, electrodes beside the left and right eyes swung in opposite directions at the same moment.',
+      'EMG records muscle activity; this records eye movements, which continue in REM because the eye muscles escape the paralysis.',
+      'The polysomnography channel that records eye movements with electrodes placed beside the eyes.'],
+    learn:'Electrooculography records eye movements with electrodes beside the eyes. Because the cornea is positive relative to the retina, each eye is an electrical dipole, and when both eyes turn to one side the left and right channels swing in opposite directions. In polysomnography it detects the rapid eye movements of REM sleep and the slow rolling eye movements of drowsiness. Contrast with EMG, which records muscle tone, and EEG, which records cortical activity.' },
+
+  { id:'emg', answer:'EMG', aliases:['electromyography','electromyogram','chin EMG','submental EMG'], cat:'methods', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'AASM rules filter it at 10 to 100 Hz, a much higher band than brain recordings use, because its signal consists of brief, high-frequency spikes.',
+      'In its needle form, an electrode inserted into a muscle records single motor units, which neurologists use to diagnose diseases such as ALS.',
+      'In the lecture, its chin channel reached its lowest level of the night during REM, which together with eye movements tells REM apart from waking.',
+      'EOG records the electrical dipole of the eyes; this records the electrical activity of muscles, usually under the chin.',
+      'The polysomnography channel that records muscle activity, usually from the chin.'],
+    learn:'Electromyography records the electrical activity of muscle fibers. In polysomnography a chin (submental) channel tracks muscle tone, which falls in NREM sleep and reaches its lowest level of the night in REM sleep, when the body is paralyzed. Together with the EOG it tells REM apart from waking, whose EEGs look alike, and muscle tone that persists during REM is the signature of REM sleep behavior disorder. Contrast with EEG (cortex) and EOG (eyes).' },
+
+  { id:'aserinsky_kleitman', answer:'Aserinsky and Kleitman', aliases:['Eugene Aserinsky','Aserinsky','Nathaniel Kleitman','Kleitman','Aserinsky Kleitman','Kleitman and Aserinsky','Eugene Aserinsky and Nathaniel Kleitman'], cat:'history', unit:'L14', source:'Lecture 14 (how was REM sleep discovered?)',
+    clues:[
+      'The senior member of this pair spent about a month in Kentucky\'s Mammoth Cave in 1938, trying to live on a 28-hour day.',
+      'Their two-page 1953 report in Science was titled "Regularly occurring periods of eye motility, and concomitant phenomena, during sleep."',
+      'In the lecture, the junior member recorded his 8-year-old son in 1951, and waking adults during eye movements yielded dreams on 20 of 27 awakenings.',
+      'Hubel and Wiesel discovered orientation-selective neurons in visual cortex; this University of Chicago pair discovered the stage of sleep with darting eyes.',
+      'The graduate student and his advisor who discovered REM sleep in 1953.'],
+    learn:'Eugene Aserinsky, a graduate student, and his advisor Nathaniel Kleitman at the University of Chicago discovered REM sleep. After Aserinsky recorded his 8-year-old son in December 1951, they reported regular periods of rapid eye movements during sleep, with detailed dreams on 20 of 27 awakenings from them but no recall on 19 of 23 awakenings from eye stillness (Aserinsky and Kleitman, 1953). Their finding overturned the idea that the brain simply switches off in sleep.' },
+
+  { id:'rem_sleep', answer:'REM sleep', aliases:['REM','rapid eye movement sleep','rapid eye movement','paradoxical sleep','stage REM','REM stage','active sleep'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Ponto-geniculo-occipital (PGO) waves, spikes that travel from the pons to the visual thalamus and occipital cortex, begin just before it and accompany it.',
+      'Michel Jouvet showed in 1962 that the brainstem alone can generate it: its periodic episodes persisted in cats whose forebrain had been cut away.',
+      'In the lecture, waking people during it gave dream reports on 20 of 27 awakenings (Aserinsky and Kleitman, 1953), and the sample night had 22.5 min of it in the first 3 hours vs 55 min in the last 3.',
+      'NREM sleep has slow, synchronized EEG and some muscle tone; this stage has a fast, low-voltage EEG with sawtooth waves.',
+      'The stage with darting eye movements, an awake-looking EEG, paralyzed muscles and the most vivid dreams.'],
+    learn:'Rapid eye movement sleep, discovered by Aserinsky and Kleitman (1953). Polysomnography shows a small, fast, mixed EEG with sawtooth waves, much like waking; rapid eye movements on the EOG; and the lowest chin EMG of the night, because the body is paralyzed. Jouvet called it paradoxical sleep for that combination. It fills 20 to 25% of a young adult\'s night, mostly in the last third, runs on acetylcholine while norepinephrine and serotonin fall nearly silent, and gives the most vivid dream reports, although NREM sleep has dreams too.' },
+
+  { id:'rem_atonia', answer:'REM atonia', aliases:['REM paralysis','atonia','muscle atonia','REM sleep atonia'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Chase, Soja and Morales (1989) showed in cats that it comes from active inhibition of spinal motor neurons, mainly by glycine, since strychnine abolished the inhibitory potentials.',
+      'Circuits in the dorsal pons and medulla inhibit motor neurons in the brainstem and spinal cord, while the eye muscles and the diaphragm are spared.',
+      'In the lecture, it gives the lowest chin EMG of the night, and cats lost it after small lesions of the dorsal pons, then stalked and attacked while asleep (Jouvet and Delorme, 1965).',
+      'REM sleep behavior disorder is what happens when it fails; this is the normal loss of muscle tone that keeps us from acting out our dreams.',
+      'The body-wide loss of muscle tone during the stage of sleep with darting eyes and vivid dreams.'],
+    learn:'The active paralysis of the skeletal muscles during REM sleep, produced by circuits in the dorsal pons and medulla that inhibit motor neurons, in part through glycine (Chase et al., 1989). The eyes and diaphragm are spared, which is why REM shows rapid eye movements and why lucid dreamers can signal with their eyes. When it fails, sleepers act out dreams (Jouvet\'s cats with pontine lesions; REM sleep behavior disorder); when it intrudes into waking, the result is cataplexy or sleep paralysis.' },
+
+  { id:'nrem_sleep', answer:'NREM sleep', aliases:['NREM','non-REM sleep','non-REM','non-rapid eye movement sleep','nonREM sleep','quiet sleep','orthodox sleep'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Most of Loomis, Harvey and Hobart\'s 1937 EEG stages, lettered A to E, described it, 16 years before its counterpart state was discovered.',
+      'As it deepens, cortical neurons fire in increasingly synchronized waves while norepinephrine, serotonin and acetylcholine neurons slow down.',
+      'In the lecture, dreams with content came from 33% of awakenings from it versus 77% from REM (Siclari et al., 2017), so dreams are not limited to REM.',
+      'REM sleep has an awake-looking EEG and paralyzed muscles; this covers N1 to N3, with slower EEG and some muscle tone.',
+      'The umbrella term for stages N1, N2 and N3, which make up about three quarters of the night and produce dreams too.'],
+    learn:'Non-rapid eye movement sleep comprises stages N1, N2 and N3, about three quarters of the night. As it deepens, the EEG becomes slower and larger because cortical neurons fire and fall silent in synchrony, while norepinephrine, serotonin and acetylcholine neurons slow down. It is not dreamless: Dement and Kleitman (1957) found dreams on only 7% of NREM awakenings using a strict definition, but Siclari et al. (2017) found dreams with content on 33% (vs 77% in REM). So dreams do not happen only in REM sleep.' },
+
+  { id:'n1_sleep', answer:'N1 sleep', aliases:['N1','stage N1','stage 1','stage 1 sleep','stage one','NREM stage 1','NREM 1'], cat:'consciousness', unit:'L14', source:'Lecture 14 (what does each stage of sleep look like?)',
+    clues:[
+      'Hypnic jerks, sudden twitches often felt as falling, typically strike during it.',
+      'Slow rolling eye movements appear, and 4 to 7 Hz activity replaces the 8 to 13 Hz waking rhythm in more than half of the epoch.',
+      'In the lecture, it is marked by sharp vertex waves at the top of the head, and people woken from it often deny they were asleep.',
+      'N2 adds spindles and K-complexes; this lighter, transitional stage has theta and vertex waves instead.',
+      'The lightest NREM stage, at the transition from waking, when hypnagogic images appear.'],
+    learn:'The lightest stage of NREM sleep, at the transition from waking: the alpha rhythm fades, 4 to 7 Hz theta takes over, and slow rolling eye movements and sharp vertex waves appear. It is only 2 to 5% of a young adult\'s night, people woken from it often deny they were asleep, and hypnagogic images arise around sleep onset, such as the falling blocks reported by Tetris players (Stickgold et al., 2000). Unlike N2, it has no spindles or K-complexes.' },
+
+  { id:'n2_sleep', answer:'N2 sleep', aliases:['N2','stage N2','stage 2','stage 2 sleep','stage two','NREM stage 2','NREM 2'], cat:'consciousness', unit:'L14', source:'Lecture 14 (what does each stage of sleep look like?)',
+    clues:[
+      'Overnight gains in a finger-tapping sequence correlated with the amount of it, especially late in the night (Walker et al., 2002).',
+      'Its share of the night grows with age as the deepest stage shrinks, and benzodiazepine hypnotics lengthen it at the expense of deeper stages.',
+      'In the lecture, it was 47% of the sample night\'s sleep, about half of the night, and Epoch B of the scoring game belonged to it.',
+      'N3 is defined by big 0.5 to 2 Hz slow waves; this lighter stage is defined by spindles and K-complexes.',
+      'The NREM stage marked by sleep spindles and K-complexes, which takes up about half the night.'],
+    learn:'The intermediate NREM stage and the largest share of the night (about half; 47% in the lecture\'s sample night). Its signatures are sleep spindles (0.5 to 2 s bursts at 11 to 16 Hz from the thalamus and cortex) and K-complexes (single large negative-then-positive waves, often triggered by a sound). It matters for memory: overnight gains in a motor sequence tracked the amount of N2 late in the night (Walker et al., 2002). Unlike N3, it lacks large slow waves in 20% or more of the epoch.' },
+
+  { id:'n3_sleep', answer:'N3 sleep', aliases:['N3','stage N3','stage 3','stage 3 sleep','stage three','stage 4','stage four','NREM stage 3','NREM 3','slow-wave sleep','SWS','deep sleep','delta sleep'], cat:'consciousness', unit:'L14', source:'Lecture 14 (what does each stage of sleep look like?)',
+    clues:[
+      'In 2007 the AASM scoring manual merged two of Rechtschaffen and Kales\'s four NREM stages into it.',
+      'Cortical neurons alternate about once a second between up-states of firing and down-states of silence, producing waves larger than 75 microvolts.',
+      'In the lecture\'s sample night, it took 57 min in the first 3 hours but only 34 min in the last 3, and it is when you are hardest to wake.',
+      'N2 is marked by spindles and K-complexes; this deeper stage needs big 0.5 to 2 Hz waves in at least 20% of the epoch.',
+      'The most profound NREM stage, dominated by large waves under 2 Hz and concentrated early in the night.'],
+    learn:'The deepest NREM stage, also called slow-wave or deep sleep (the old stages 3 and 4, merged in 2007). Large 0.5 to 2 Hz waves over 75 microvolts fill at least 20% of an epoch, as cortical neurons alternate between up-states of firing and down-states of silence. It is concentrated early in the night (57 vs 34 min in the two halves of the lecture\'s sample night), people are hardest to wake from it, and its slow-wave activity tracks Process S. Contrast with REM, which is concentrated late.' },
+
+  { id:'alpha_rhythm', answer:'Alpha rhythm', aliases:['alpha waves','alpha oscillations','alpha band','alpha activity','alpha','Berger rhythm'], cat:'consciousness', unit:'L14', source:'Lecture 14 (what does each stage of sleep look like?)',
+    clues:[
+      'Before a cued target appears, its power rises over the occipital hemisphere opposite the location to be ignored, as if gating that location out (Worden et al., 2000).',
+      'Its peak frequency, about 10 Hz in young adults, slows with age, and it is strongest over occipital and parietal scalp.',
+      'In the lecture, it identified Epoch C of the scoring game as waking, and it fades as N1 begins.',
+      'Beta oscillations (13 to 30 Hz) go with alert, active states; this slower rhythm is the cortex idling while you relax.',
+      'The 8 to 13 Hz EEG oscillation of relaxed wakefulness with the eyes closed, which fades as you fall asleep.'],
+    learn:'An 8 to 13 Hz EEG oscillation, strongest over the back of the head during relaxed wakefulness with the eyes closed and suppressed when the eyes open. Hans Berger described it in 1929, and Adrian and Matthews (1934) called it the Berger rhythm. In sleep scoring it marks Wake, and its replacement by slower 4 to 7 Hz theta marks the start of N1. Contrast with the faster beta oscillations of alert, active states.' },
+
+  { id:'sleep_spindle', answer:'Sleep spindle', aliases:['spindle','spindle oscillation','spindle burst'], cat:'consciousness', unit:'L14', source:'Lecture 14 (what does each stage of sleep look like?)',
+    clues:[
+      'Steriade and colleagues showed in 1987 that the thalamic reticular nucleus can generate their rhythm even when cut off from the rest of the thalamus.',
+      'Their density rises after learning and predicts overnight gains in memory, and they tend to ride on the up-state of slow oscillations.',
+      'In the lecture, one near 26 s, along with K-complexes near 10 s, marked Epoch B of the scoring game as N2.',
+      'A K-complex is a single big negative-then-positive wave; this is a brief burst of fast, waxing and waning waves, and both mark N2.',
+      'A brief burst of 11 to 16 Hz waves generated by the thalamus, a hallmark of N2.'],
+    learn:'A 0.5 to 2 s burst of 11 to 16 Hz waves (mostly 12 to 14 Hz) that waxes and wanes, generated by the thalamic reticular nucleus together with thalamocortical circuits (Steriade et al., 1987). With K-complexes, spindles are the signatures of N2. Spindle activity rises after learning and is coupled to slow oscillations and hippocampal ripples, which is thought to help transfer memories to cortex. Contrast with the K-complex, a single large wave, and with the much faster hippocampal ripple.' },
+
+  { id:'two_process_model', answer:'Two-process model', aliases:['two-process model of sleep','two-process model of sleep regulation','two-process theory','Borbély model','Borbély\'s model','Borbély\'s two-process model'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'A University of Zurich sleep researcher proposed it in 1982 in the journal Human Neurobiology.',
+      'It predicts the "second wind" of an all-nighter: after a low near dawn, people feel more alert by late morning even though they still have not slept.',
+      'In the lecture\'s simulation (values from Daan et al., 1984), sleep began when pressure reached the upper threshold and ended at the lower one, from 10:58 p.m. to 7:01 a.m.',
+      'Process S is only the homeostatic half; this is the whole account, in which that pressure interacts with a 24-hour clock.',
+      'The classic account of sleep timing as the interaction of homeostatic sleep pressure (S) and a circadian rhythm (C).'],
+    learn:'Borbély\'s (1982) model of sleep timing. Process S, homeostatic sleep pressure, rises during waking and falls during sleep, while Process C, the circadian rhythm generated by the suprachiasmatic nucleus, moves the thresholds for falling asleep and waking up over 24 hours. We fall asleep when S reaches the upper threshold and wake when it drops to the lower one (Daan, Beersma and Borbély, 1984). Contrast with the flip-flop switch, which explains how the brain changes state quickly rather than when.' },
+
+  { id:'process_s', answer:'Process S', aliases:['sleep pressure','homeostatic sleep pressure','homeostatic process','homeostatic sleep drive','sleep homeostasis','sleep drive','S process'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Tononi and Cirelli\'s synaptic homeostasis hypothesis proposes that it reflects net strengthening of cortical synapses during waking, which slow waves later scale back.',
+      'Its EEG marker is slow-wave activity, which is largest early in the night and after deprivation and shrinks across the night (Achermann et al., 1993).',
+      'In the lecture\'s model, it rises with a time constant of 18.2 h while awake and falls with one of 4.2 h during sleep (Daan et al., 1984).',
+      'Process C is the 24-hour clock that moves the thresholds; this is the homeostatic quantity that climbs the longer you stay awake.',
+      'The component of Borbély\'s model that climbs during waking and falls during sleep, whatever the time of day.'],
+    learn:'The homeostatic component of the two-process model: sleep pressure that builds the longer you are awake and dissipates during sleep, quickly at first (time constants of about 18 h rising and 4 h falling; Daan et al., 1984). Its EEG marker is slow-wave activity, largest early in the night and after sleep deprivation (Achermann et al., 1993), and one chemical carrier is adenosine, whose receptors caffeine blocks. Contrast with Process C, the circadian clock, which cycles whether or not you have slept.' },
+
+  { id:'process_c', answer:'Process C', aliases:['circadian process','circadian rhythm','circadian clock','circadian drive','C process'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Peretz Lavie (1986) found that people find it hardest to fall asleep in the 2 to 3 hours before habitual bedtime, a "forbidden zone" produced by it.',
+      'Its phase is marked by dim-light melatonin onset and the minimum of core body temperature, and bright morning light shifts it earlier.',
+      'In the lecture, it lives in the suprachiasmatic nucleus, and in the simple model its fall-asleep threshold peaks around midday, though in people it opposes sleep most in the evening.',
+      'Process S builds up the longer you are awake and drains during sleep; this cycles every 24 hours whether or not you sleep.',
+      'The 24-hour clock component of Borbély\'s model, which sets the thresholds at which sleep pressure triggers falling asleep and waking.'],
+    learn:'The circadian component of the two-process model: a roughly 24-hour rhythm generated by the suprachiasmatic nucleus that raises and lowers the thresholds at which sleep pressure (Process S) triggers sleep and waking. It keeps cycling whether or not you sleep, and in people it opposes sleep most strongly in the evening, a few hours before habitual bedtime (Lavie\'s forbidden zone, or the wake maintenance zone; Lavie, 1986; Strogatz et al., 1987). Melatonin onset and core body temperature mark its phase.' },
+
+  { id:'adenosine', answer:'Adenosine', aliases:[], cat:'neuron', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Drury and Szent-Györgyi showed in 1929 that this nucleoside slows the heart; today it is injected to stop certain fast heart rhythms.',
+      'It acts through A1 receptors, which hyperpolarize neurons, and A2A receptors, which are dense in the striatum and nucleus accumbens.',
+      'In the lecture, it rose in cats\' basal forebrain over 6 hours of extended waking and fell during recovery sleep (Porkka-Heiskanen et al., 1997).',
+      'Melatonin signals biological night under the clock\'s control; this builds up with time awake and signals sleep pressure.',
+      'The molecule most closely associated with sleep pressure: a byproduct of energy use that builds up during waking and whose receptors caffeine blocks.'],
+    learn:'A byproduct of energy use (ATP breakdown) that accumulates in the brain the longer you are awake and inhibits the arousal systems, which makes it the molecule most closely tied to sleep pressure (Process S). In cats, adenosine in the basal forebrain rose over 6 hours of extended waking and fell during recovery sleep (Porkka-Heiskanen et al., 1997). Caffeine works by blocking its A1 and A2A receptors. Contrast with melatonin, which signals circadian time rather than time awake.' },
+
+  { id:'caffeine', answer:'Caffeine', aliases:['trimethylxanthine','1,3,7-trimethylxanthine'], cat:'drugs', unit:'L14', source:'Lecture 14 (how does caffeine keep you awake?)',
+    clues:[
+      'Friedlieb Ferdinand Runge first isolated it in 1819, reportedly at the suggestion of Goethe.',
+      'A methylxanthine cleared mainly by the liver enzyme CYP1A2, so smoking (which induces the enzyme) speeds its clearance and oral contraceptives slow it.',
+      'In the lecture, its half-life averages about 5 h but ranges from 1.5 to 9.5 h across people, and its waking effect runs through A2A receptors (in mice).',
+      'Adenosine is the sleep-pressure signal itself; this drug blocks adenosine\'s receptors, so the pressure is still there when the drug wears off.',
+      'The world\'s most widely used stimulant, which keeps you awake by blocking adenosine receptors.'],
+    learn:'The world\'s most widely used stimulant, a methylxanthine that keeps you awake by blocking adenosine A1 and A2A receptors; its waking effect requires A2A receptors in mice (Huang et al., 2005). It blocks the sleep-pressure signal, not its buildup, so the pressure is still there when it wears off. Its half-life averages about 5 h but ranges from 1.5 to 9.5 h across people; smoking shortens it and oral contraceptives lengthen it. Contrast with adenosine, the signal it blocks.' },
+
+  { id:'scn', answer:'Suprachiasmatic nucleus', aliases:['SCN','suprachiasmatic nuclei','suprachiasmatic','master clock','master circadian clock','circadian pacemaker'], cat:'anatomy', unit:'L14', source:'Lecture 14 (where is the 24-hour clock?)',
+    clues:[
+      'Moore and Eichler, and separately Stephan and Zucker, showed in 1972 that destroying it abolishes daily rhythms in rats.',
+      'Hamsters made arrhythmic by lesions regained rhythms after a transplant of it, with the donor\'s period rather than their own, even a mutant\'s 20-hour period (Ralph et al., 1990).',
+      'In the lecture, it runs about 24.2 h on its own (Czeisler et al., 1999) and is reset each day by light signaled from melanopsin cells in the retina.',
+      'The VLPO, also just above the optic chiasm, is the sleep side of the flip-flop switch; this neighbor is the 24-hour clock that times melatonin and alertness.',
+      'The tiny hypothalamic cell group just above the optic chiasm that serves as the brain\'s central 24-hour clock.'],
+    learn:'A small paired cell group in the hypothalamus just above the optic chiasm that is the brain\'s master circadian clock and the seat of Process C. It keeps a rhythm of about 24.2 h on its own (Czeisler et al., 1999), its destruction abolishes daily rhythms (Moore and Eichler, 1972; Stephan and Zucker, 1972), and light resets it each day through melanopsin-containing retinal ganglion cells. It times melatonin release, body temperature and alertness. Contrast with the nearby VLPO, the sleep side of the flip-flop switch.' },
+
+  { id:'melatonin', answer:'Melatonin', aliases:['N-acetyl-5-methoxytryptamine'], cat:'neuron', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Aaron Lerner\'s team isolated it in 1958 and named it partly for its power to lighten the skin of frogs.',
+      'It is made from serotonin in two enzymatic steps, and its receptors are dense in the suprachiasmatic nucleus, so taking it in the evening can shift the clock earlier.',
+      'In the lecture, the suprachiasmatic nucleus drives its evening rise, along with the daily rhythms of core body temperature and alertness.',
+      'Adenosine builds up with time awake and signals sleep pressure; this rises in the evening under the clock\'s control and signals biological night.',
+      'The hormone released by the pineal gland at night, most closely associated with regulation of the circadian rhythm.'],
+    learn:'A hormone made from serotonin by the pineal gland and released in the evening and at night under the control of the suprachiasmatic nucleus; light suppresses it. It is the molecule most closely associated with regulation of the circadian rhythm, acting on MT1 and MT2 receptors to signal biological night. Lerner and colleagues isolated it in 1958. Contrast with adenosine, which builds up with time awake (Process S), whereas melatonin tracks the clock (Process C).' },
+
+  { id:'vlpo', answer:'Ventrolateral preoptic nucleus', aliases:['VLPO','ventrolateral preoptic area','ventrolateral preoptic'], cat:'anatomy', unit:'L14', source:'Lecture 14 (what flips the brain from wake to sleep?)',
+    clues:[
+      'Rats with lesions of it lost 50 to 60% of their NREM sleep, and the insomnia lasted at least 3 weeks (Lu et al., 2000).',
+      'Its neurons contain the peptide galanin and are inhibited by norepinephrine, acetylcholine and serotonin, though not by histamine (Gallopin et al., 2000).',
+      'In the lecture, its neurons fire during sleep and release GABA onto the arousal nuclei (Sherin et al., 1996, 1998), and the arousal nuclei inhibit it in return.',
+      'Orexin neurons excite the arousal side and hold the switch in the waking position; this cell group inhibits the arousal side and promotes sleep.',
+      'The sleep-promoting cell group in the anterior hypothalamus that releases GABA onto the arousal nuclei, the sleep side of the flip-flop switch.'],
+    learn:'A cluster of sleep-active neurons in the anterior hypothalamus, just above the optic chiasm, that release GABA and galanin onto the arousal nuclei (tuberomammillary nucleus, locus coeruleus, raphe), switching them off (Sherin et al., 1996, 1998). The arousal nuclei inhibit it in return, forming the flip-flop switch (Saper et al., 2001), and lesions of it cut NREM sleep by 50 to 60% in rats (Lu et al., 2000). Contrast with orexin neurons, which stabilize the waking side.' },
+
+  { id:'orexin', answer:'Orexin', aliases:['hypocretin','orexin-A','orexin-B','hypocretin-1','hypocretin-2','orexin neurons','hypocretin neurons','orexin system'], cat:'neuron', unit:'L14', source:'Lecture 14 (what flips the brain from wake to sleep?)',
+    clues:[
+      'Two groups discovered it independently in 1998, so it has two names: one for its effect on appetite, the other for the hypothalamus and its similarity to the gut hormone secretin.',
+      'A cerebrospinal fluid level of 110 pg/mL or less of one of its two forms is a diagnostic criterion for a sleep disorder.',
+      'In the lecture, 85 to 95% of the neurons that make it are lost in people with narcolepsy and cataplexy (Thannickal et al., 2000).',
+      'The VLPO releases GABA to switch off the arousal nuclei; this excites the arousal nuclei and holds the switch in the waking position.',
+      'The neuropeptide from the lateral hypothalamus that stabilizes wakefulness and is lost in narcolepsy.'],
+    learn:'Orexin (also called hypocretin) is a pair of neuropeptides made only by neurons in the lateral hypothalamus, discovered in 1998 by two groups that gave it two names. It excites the arousal nuclei and holds the sleep-wake flip-flop switch in the waking position. Loss of 85 to 95% of orexin neurons causes narcolepsy with cataplexy (Thannickal et al., 2000), and narcoleptic dogs carry a mutation in orexin receptor 2 (Lin et al., 1999). Blocking its receptors (suvorexant) now treats insomnia.' },
+
+  { id:'flip_flop_switch', answer:'Flip-flop switch', aliases:['sleep-wake switch','sleep switch','wake-sleep switch','flip-flop model','flip-flop switch model','sleep-wake flip-flop'], cat:'consciousness', unit:'L14', source:'Lecture 14 (what flips the brain from wake to sleep?)',
+    clues:[
+      'Saper, Chou and Scammell proposed it in a 2001 review in Trends in Neurosciences, borrowing its name from electrical engineering.',
+      'Mice lacking orexin have essentially normal amounts of sleep and waking but many more transitions between states, as expected if it is destabilized (Mochizuki et al., 2004).',
+      'In the lecture, the VLPO and the arousal nuclei inhibit each other, and orexin neurons hold it in the waking position; without orexin, it changes state at the wrong times.',
+      'The two-process model explains when we fall asleep; this explains how the brain changes state quickly and completely.',
+      'The circuit model in which sleep-promoting and arousal-promoting neurons inhibit each other, so the brain rests in one state and changes quickly.'],
+    learn:'Saper and colleagues\' (2001) model of how the brain moves between sleep and waking: sleep-promoting VLPO neurons and the monoaminergic arousal nuclei inhibit each other, so the circuit rests in one state or the other and changes quickly, spending little time in between. Orexin neurons excite the arousal side and stabilize it; without them, as in narcolepsy, the switch flips at the wrong times. Contrast with the two-process model, which explains when sleep happens rather than how the transition works.' },
+
+  { id:'narcolepsy', answer:'Narcolepsy', aliases:['narcolepsy type 1','type 1 narcolepsy','narcolepsy with cataplexy','NT1','narcoleptic'], cat:'lesion', unit:'L14', source:'Lecture 14 (what if the switch is unstable?)',
+    clues:[
+      'Jean-Baptiste Gélineau named it in 1880, from Greek words for numbness and seizure.',
+      'On the multiple sleep latency test, patients fall asleep in 8 minutes or less on average and enter REM within 15 minutes of falling asleep on at least two naps.',
+      'In the lecture, its type 1 form affects about 1 in 2,000 to 4,000 people, and laughter can make their muscles go limp while they stay awake and aware.',
+      'REM sleep behavior disorder is a failure of REM paralysis during sleep; this is a disorder in which REM and its paralysis intrude into waking.',
+      'A disorder of sudden daytime sleep attacks and cataplexy, caused by loss of orexin neurons.'],
+    learn:'A disorder in which the sleep-wake switch is unstable: people fall asleep suddenly during the day, often enter REM at sleep onset, and in type 1 have cataplexy, sudden muscle weakness triggered by strong emotion such as laughter while they stay conscious (REM atonia intruding into waking). Type 1 is caused by loss of 85 to 95% of orexin (hypocretin) neurons (Thannickal et al., 2000) and affects about 1 in 2,000 to 4,000 people. Contrast with REM sleep behavior disorder, in which atonia fails during REM.' },
+
+  { id:'rbd', answer:'REM sleep behavior disorder', aliases:['RBD','REM behavior disorder','isolated RBD','idiopathic RBD','iRBD','REM sleep behaviour disorder'], cat:'lesion', unit:'L14', source:'Lecture 14 (why don\'t we act out our dreams?)',
+    clues:[
+      'Clonazepam stopped or substantially reduced it in about 90% of Schenck and Mahowald\'s first 96 patients.',
+      'Unlike walking during deep NREM early in the night (somnambulism), its episodes tend to come later in the night, and patients woken from them usually recall a vivid dream.',
+      'In the lecture, first described in 5 older adults in 1986, its isolated form progressed to parkinsonism or dementia in an estimated 73.5% of 1,280 patients within 12 years (Postuma et al., 2019).',
+      'Narcolepsy lets REM paralysis intrude into waking; this is the opposite failure, in which the paralysis is lost during REM and people act out dreams.',
+      'A parasomnia in which the normal paralysis of REM fails, so people punch, kick and act out their dreams; often an early sign of Parkinson\'s disease.'],
+    learn:'A parasomnia in which the muscle atonia of REM sleep fails, so people act out their dreams, punching, kicking or leaping from bed, often while dreaming of being attacked. Schenck and colleagues described it in 5 older adults in 1986 and named it in 1987; it mirrors Jouvet\'s cats with dorsal pons lesions. Isolated RBD is often an early sign of neurodegeneration: an estimated 73.5% of 1,280 patients developed parkinsonism or dementia within 12 years (Postuma et al., 2019). Contrast with sleep paralysis, in which atonia persists into waking.' },
+
+  { id:'acetylcholine', answer:'Acetylcholine', aliases:['ACh'], cat:'neuron', unit:'L14', source:'Lecture 14 (how does brain chemistry change in sleep?)',
+    clues:[
+      'Otto Loewi\'s 1921 frog-heart experiment showed that the vagus nerve slows the heart by releasing a chemical he called Vagusstoff, later identified as this.',
+      'Unlike most transmitters, it is cleared not by reuptake but by an enzyme in the synaptic cleft that splits it, one of the fastest enzymes known.',
+      'In the lecture, neurons that release it fire in waking and REM but are quiet in NREM, whereas norepinephrine and serotonin neurons fall nearly silent in REM.',
+      'GABA from the VLPO switches the arousal nuclei off in NREM; this arousal transmitter from the brainstem switches back on in REM.',
+      'The neurotransmitter that REM sleep runs on, released by brainstem (PPT/LDT) and basal forebrain neurons.'],
+    learn:'A neurotransmitter used at the neuromuscular junction and, in the brain, by neurons of the basal forebrain and the pedunculopontine and laterodorsal tegmental nuclei (PPT/LDT). These neurons fire in waking and REM sleep but are quiet in NREM, whereas norepinephrine and serotonin neurons fall nearly silent in REM: REM runs on acetylcholine (Lee et al., 2005; Boucetta et al., 2014). Raising it with galantamine, which blocks its breakdown, increased reported lucid dreams (LaBerge et al., 2018).' },
+
+  { id:'sharp_wave_ripple', answer:'Sharp-wave ripple', aliases:['hippocampal ripple','ripple','SWR','SPW-R','sharp wave-ripple complex','ripple oscillation','hippocampal sharp-wave ripple'], cat:'memory', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'In his 1989 two-stage model, György Buzsáki proposed that experiences are encoded during theta activity and then passed to the cortex during these brief bursts in rest and sleep.',
+      'Pathological versions faster than 250 Hz mark seizure-generating tissue in epilepsy, while the normal kind appears during immobility, eating and deep NREM.',
+      'In the lecture, cutting each one short with an electrical pulse after training slowed rats\' spatial learning (Girardeau et al., 2009), and lengthening them in awake rats improved memory (Fernández-Ruiz et al., 2019).',
+      'Sleep spindles are 11 to 16 Hz bursts made by the thalamus and cortex; these are much faster bursts made in the hippocampus.',
+      'A brief, very fast (150 to 250 Hz) oscillation in the hippocampal field potential, during which place cells replay recent experience.'],
+    learn:'A brief, very fast (150 to 250 Hz) oscillation in the hippocampal local field potential, riding on a sharp wave produced by a synchronous burst from CA3, during quiet rest and slow-wave sleep. During ripples, place cells replay recent experiences in compressed form. Disrupting ripples after training slowed rats\' spatial learning (Girardeau et al., 2009; Ego-Stengel and Wilson, 2010), and prolonging them optogenetically in awake rats during learning improved memory (Fernández-Ruiz et al., 2019), linking ripples to memory consolidation. Contrast with slower thalamocortical sleep spindles.' },
+
+  { id:'hippocampal_replay', answer:'Hippocampal replay', aliases:['replay','memory replay','neural replay','place cell replay','sequence replay','offline replay','sleep replay'], cat:'memory', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'Foster and Wilson (2006) found that in rats resting awake at the end of a track, it can also run backward, in reverse order.',
+      'In rats about to cross an open arena, it played out paths from the current location to a remembered goal before the animal moved (Pfeiffer and Foster, 2013).',
+      'In the lecture\'s simulation, place cells that took 2.7 s to fire in order during a run fired in the same order within 0.13 s during a ripple, about 20 times faster.',
+      'Targeted memory reactivation uses cues to bias which memories the brain reactivates; this is the spontaneous re-firing of place-cell sequences itself.',
+      'The re-firing, during sleep or rest, of the same sequence of place cells that fired during an experience, compressed in time.'],
+    learn:'The re-firing, during sleep or quiet rest, of place cells active during an experience (Wilson and McNaughton, 1994), with their order preserved and compressed about 20-fold into bursts of about 100 ms (Lee and Wilson, 2002). It is coordinated with replay in visual cortex (Ji and Wilson, 2007) and is thought to drive systems consolidation, the hand-off of memories from hippocampus to cortex. Contrast with targeted memory reactivation, in which experimenters bias reactivation with cues.' },
+
+  { id:'tmr', answer:'Targeted memory reactivation', aliases:['TMR','targeted reactivation','cued reactivation','cued memory reactivation','memory cueing'], cat:'memory', unit:'L14', source:'Lecture 14 (can we choose what the brain replays?)',
+    clues:[
+      'Playing one of two practiced melodies during slow-wave sleep in a nap improved performance of that melody more than the other (Antony et al., 2012).',
+      'A meta-analysis of 91 experiments found that it helps when applied in N2 or slow-wave sleep but not in REM or during waking (Hu et al., 2020).',
+      'In the lecture, a rose odor present while people learned card locations, presented again during slow-wave sleep, raised next-day retention to 97% vs 86%, with no benefit in REM or awake (Rasch et al., 2007).',
+      'Hippocampal replay happens on its own after learning; this deliberately biases which learning gets replayed, using cues.',
+      'The technique of re-presenting a cue from learning, such as an odor or a sound, during sleep to strengthen the associated memory.'],
+    learn:'Presenting a cue that was present during learning, such as an odor or a sound, again during sleep to bias which memories are reactivated and strengthened. In Rasch et al. (2007), a rose odor re-presented during slow-wave sleep improved next-day retention of card locations (97% vs 86%) and activated the hippocampus, but it did not help when given in REM sleep or while awake. Sounds tied to object locations or melodies work too (Rudoy et al., 2009; Antony et al., 2012). Contrast with spontaneous hippocampal replay.' },
+
+  { id:'glymphatic_system', answer:'Glymphatic system', aliases:['glymphatic','glymphatic pathway','glymphatic clearance','glymphatic hypothesis','glial-lymphatic system'], cat:'consciousness', unit:'L14', source:'Lecture 14 (does sleep wash the brain?)',
+    clues:[
+      'Maiken Nedergaard\'s lab described it in 2012 (Iliff et al.), showing that mice lacking the water channel aquaporin-4 cleared injected solutes from the brain much more slowly.',
+      'In mice, slow waves of norepinephrine about every 50 s in NREM sleep drove vessel pulsations that pump fluid, and zolpidem dampened them (Hauglund et al., 2025).',
+      'In the lecture, sleeping mice had 60% more space between cells and cleared beta-amyloid twice as fast (Xie et al., 2013), but another lab found clearance lower in sleep (Miao et al., 2024).',
+      'The body\'s lymphatic vessels drain waste from other tissues; this is the brain\'s proposed counterpart, driven by cerebrospinal fluid.',
+      'The proposed brain-wide waste-clearance system in which cerebrospinal fluid flushes through brain tissue, claimed to work mainly during sleep.'],
+    learn:'A proposed brain-wide waste-clearance system, named by Maiken Nedergaard\'s lab for its reliance on glial cells and its lymphatic-like role: cerebrospinal fluid flows in along spaces around arteries, mixes with interstitial fluid with help from astrocytes\' aquaporin-4 channels, and drains along veins (Iliff et al., 2012). Xie et al. (2013) found that sleeping mice had 60% more interstitial space and cleared beta-amyloid twice as fast, but Miao et al. (2024) found clearance lower in sleep, so whether sleep washes the brain is still debated.' },
+
+  { id:'lucid_dreaming', answer:'Lucid dreaming', aliases:['lucid dream','lucidity','dream lucidity','conscious dreaming'], cat:'consciousness', unit:'L14', source:'Lecture 14 study guide',
+    clues:[
+      'The Dutch psychiatrist Frederik van Eeden named it in 1913, after recording 352 of his own episodes between 1898 and 1912.',
+      'Labs verify it with a pre-agreed left-right-left-right eye signal made while EEG and EMG show unambiguous REM, possible because the eye muscles escape REM paralysis.',
+      'In the lecture, 55% of people have had one at least once and 23% have them monthly (Saunders et al., 2016); Keith Hearne recorded the first signaled one at Hull in 1975.',
+      'Ordinary REM dreams lack insight, perhaps because dorsolateral prefrontal cortex is turned down; in this, the prefrontal critic seems to come back online.',
+      'Knowing that you are dreaming while the dream continues, sometimes with control over it.'],
+    learn:'Knowing that you are dreaming while the dream continues, sometimes with control over it; Frederik van Eeden coined the term in 1913. Because the eye muscles escape REM paralysis, lucid dreamers can make pre-agreed eye movements that show up in the EOG while EEG and EMG show REM sleep, as Keith Hearne (1975) and LaBerge et al. (1981) showed. About 55% of people have had one and 23% have them monthly (Saunders et al., 2016). In a single fMRI case study, prefrontal and parietal activity seemed to return, unlike in ordinary REM dreams (Dresler et al., 2012).' },
+
+  { id:'activation_synthesis', answer:'Activation-synthesis hypothesis', aliases:['activation-synthesis','activation-synthesis theory','activation-synthesis model'], cat:'consciousness', unit:'L14', source:'Lecture 14 (why do we dream at all?)',
+    clues:[
+      'It grew out of McCarley and Hobson\'s 1975 reciprocal-interaction model, in which cholinergic REM-on and aminergic REM-off brainstem neurons alternate.',
+      'Hobson later expanded it into the AIM model, which maps states along three axes: overall brain arousal, internal versus external input, and aminergic versus cholinergic modulation.',
+      'In the lecture, it is the byproduct family of theories (Hobson and McCarley, 1977): the cortex makes a story of brainstem noise, and dreams may have no function.',
+      'Threat simulation theory says dreams evolved to rehearse escape; this says they may have no function at all.',
+      'The theory that dreams are the cortex\'s attempt to make sense of random brainstem activity during REM sleep.'],
+    learn:'Hobson and McCarley\'s (1977) theory that dreams arise when brainstem REM generators drive the forebrain more or less at random and the cortex synthesizes a story from that input, so dreams themselves may have no function. It grew from their reciprocal-interaction model of cholinergic REM-on and aminergic REM-off neurons and challenged Freud\'s view of dreams as disguised wishes. Contrast with threat simulation theory and the overfitted brain hypothesis, which give dreams a function.' },
+
+  { id:'threat_simulation', answer:'Threat simulation theory', aliases:['threat simulation','threat simulation hypothesis','threat simulation theory of dreaming'], cat:'consciousness', unit:'L14', source:'Lecture 14 (why do we dream at all?)',
+    clues:[
+      'It was proposed in a 2000 Behavioral and Brain Sciences target article titled "The reinterpretation of dreams," a nod to Freud\'s book.',
+      'Severely traumatized Kurdish children reported more dangerous events in their dreams than less traumatized or Finnish children (Valli et al., 2005), as it predicts.',
+      'In the lecture, it explains why so many dreams are about being chased or failing, and predicts more danger in the dreams of people who live with more danger (Revonsuo, 2000).',
+      'Activation-synthesis says dreams may have no function; this evolutionary account calls dreaming an ancient defense mechanism.',
+      'Revonsuo\'s theory that dreams evolved to rehearse perceiving and escaping dangers.'],
+    learn:'Revonsuo\'s (2000) evolutionary theory that dreaming is an ancient defense mechanism that stages dangerous events so that we rehearse perceiving and avoiding them. It explains why so many dreams involve being chased or failing, and it predicts more threats in the dreams of people who live with more danger, as found in severely traumatized Kurdish children (Valli et al., 2005). Contrast with activation-synthesis, which holds that dreams may have no function at all.' },
+
+  { id:'overfitted_brain', answer:'Overfitted brain hypothesis', aliases:['overfitted brain','overfitting hypothesis','anti-overfitting','anti-overfitting hypothesis','OBH','overfitted brain theory'], cat:'consciousness', unit:'L14', source:'Lecture 14 (why do we dream at all?)',
+    clues:[
+      'A Tufts University neuroscientist posted it as a preprint in 2020 and published it in the journal Patterns in 2021.',
+      'Its author, also a novelist, suggested that novels and films may serve as artificial dreams, accomplishing some of the same function.',
+      'In the lecture, it predicts that over-trained, repetitive tasks are what show up in dreams and that losing sleep should harm generalization more than memorization (Hoel, 2021).',
+      'Threat simulation says dreams rehearse specific dangers; this says their strangeness itself is useful, helping learning generalize beyond the day\'s experiences.',
+      'Hoel\'s machine-learning-inspired theory that dreams add noise and strangeness so that learning generalizes instead of fitting the day\'s experiences too closely.'],
+    learn:'Erik Hoel\'s (2021) proposal that the brain, like a deep neural network, risks overfitting to the day\'s repetitive experiences, and that the sparse, strange, hallucinatory content of dreams works like noise injection, dropout or data augmentation in machine learning, helping learning generalize. It predicts that over-trained, repetitive tasks show up in dreams and that sleep loss harms generalization more than memorization. Contrast with threat simulation theory, which says dreams rehearse specific dangers.' },
+
+  { id:'day_residue', answer:'Day residue', aliases:['day\'s residue','Tagesreste','day residue effect','residue of the day'], cat:'consciousness', unit:'L14', source:'Lecture 14 (where does dream content come from?)',
+    clues:[
+      'Waking events tend to show up in dreams a day or two later and again about a week later, the second peak being the "dream-lag effect" (Nielsen and Powell, 1989).',
+      'In Freud\'s theory it supplied trivial recent material through which a dream expressed older, unconscious wishes in disguise.',
+      'In the lecture, 65% of 299 dream reports reflected recent waking life but only 1 to 2% replayed an actual episode (Fosse et al., 2003): dreams borrow fragments and recombine them.',
+      'Hippocampal replay re-runs place-cell sequences from recent experience; this is the remixed fragments of recent waking life that turn up in dream content.',
+      'Freud\'s term for fragments of the previous day\'s experiences that appear in dreams.'],
+    learn:'Freud\'s term for fragments of recent waking experience that appear in dreams. In 14-day dream diaries, 65% of reports reflected recent waking life but only 1 to 2% replayed an actual episode (Fosse et al., 2003): dreams borrow people, places and concerns and recombine them. Incorporation tends to peak a day or two after an event and again about a week later (the dream-lag effect; Nielsen and Powell, 1989). Contrast with hippocampal replay, which re-runs place-cell sequences from recent experience in compressed form.' },
 
   ]
 };
