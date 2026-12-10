@@ -27,7 +27,7 @@
    - `lab` (optional) links the learn card to a Brain Lab page.
    ===================================================================== */
 window.COGNEURDLE = {
-  version: 7,
+  version: 8,
   epoch: '2026-09-04',            // date of CogNeurdle #1 (local time)
   units: {
     L1: { name: 'Lecture 1 · Intro & neuroanatomy', short: 'Anatomy',   released: true },
@@ -42,6 +42,7 @@ window.COGNEURDLE = {
     L10: { name: 'Lecture 10 · Aging',              short: 'Aging',     released: true, dailyFrom: '2026-11-02' },
     L11: { name: 'Lecture 11 · Neuroeconomics', short: 'Decisions', released: true, dailyFrom: '2026-12-10' },
     L12: { name: 'Lecture 12 · Consciousness', short: 'Awareness', released: true, dailyFrom: '2026-12-10' },
+    L13: { name: 'Lecture 13 · Psychedelics & critical periods', short: 'Plasticity', released: true, dailyFrom: '2026-12-14' },
     L14: { name: 'Lecture 14 · Sleep & dreams', short: 'Sleep', released: true, dailyFrom: '2026-12-10' },
   },
   categories: {
@@ -60,7 +61,7 @@ window.COGNEURDLE = {
     aging:       'Aging & dementia',
     decision:    'Decisions & reward',
     consciousness: 'Consciousness & sleep',
-    drugs:       'Drugs & medications',
+    drugs:       'Drugs & psychedelics',
   },
   terms: [
   /* ---------------------------- LECTURE 1 ---------------------------- */
@@ -3262,6 +3263,304 @@ window.COGNEURDLE = {
       'Higher-order theory says a state is conscious when another state represents it; this is the measurable ability to monitor your own perception that its supporters link to prefrontal cortex.',
       'Thinking about one\'s own thinking; in perception experiments, how well a person\'s confidence or visibility ratings track the accuracy of their own judgments.'],
     learn:'Knowledge and monitoring of one\'s own cognition, which Flavell (1979) called "knowledge and cognition about cognitive phenomena," often glossed as thinking about thinking. In perception experiments it is measured by how well confidence or visibility ratings track one\'s actual accuracy, separately from accuracy itself. Higher-order theories link it to prefrontal cortex: theta-burst TMS to dorsolateral prefrontal cortex reduced it without changing accuracy (Rounis et al., 2010), although a replication attempt failed (Bor et al., 2017). Blindsight, with above-chance performance but little confidence, dissociates performance from it.' },
+
+  /* ---------------------------- LECTURE 13 ---------------------------- */
+  { id:'perceptual_narrowing', answer:'Perceptual narrowing', aliases:['narrowing','perceptual tuning'], cat:'vision', unit:'L13', source:'Lecture 13 (when do babies lose foreign sounds?)',
+    clues:[
+      'Eimas and colleagues (1971) showed that one-month-olds already hear speech sounds in sharp categories, which raised the question of what becomes of the contrasts their language never uses.',
+      'It is not a loss of hearing: babies get better at the distinctions their own language uses while losing the ones it does not, and the same course is described for faces of other species and other races.',
+      'In the lecture, 11 of 12 English-learning babies noticed the Hindi switch at 6 to 8 months but only 2 of 10 did at 10 to 12 months, while babies learning Hindi still noticed it (Werker and Tees, 1984).',
+      'A critical period is the window of time itself; this is what happens inside it, as the set of distinctions an infant can tell apart shrinks to the ones its environment supplies.',
+      'The tuning of an infant\'s senses to the distinctions its own environment uses, so that unused ones become hard to tell apart.'],
+    learn:'The developmental tuning of perception to the input a child actually receives: young infants discriminate many contrasts their language does not use, and in the second half of the first year they keep the native ones and stop telling the others apart (Werker and Tees, 1984). Babies learning Hindi or Salish still heard their own contrasts at 11 to 12 months, so the loss depends on experience, not age alone, and only 3 of 10 English-speaking adults heard the Salish switch. A critical period names the window; this names the change that happens inside it.' },
+
+  { id:'imprinting', answer:'Imprinting', aliases:['filial imprinting'], cat:'memory', unit:'L13', source:'Lecture 13 (imprinting)',
+    clues:[
+      'Douglas Spalding described it in chicks in the 1870s; Konrad Lorenz named the phenomenon in 1935 and later shared the 1973 Nobel Prize in Physiology or Medicine with Tinbergen and von Frisch.',
+      'No reward is needed: the following behavior is learned from mere exposure within hours of hatching, and once it is formed it is very hard to reverse.',
+      'In the lecture, greylag goslings followed the first moving thing they saw in the first hours after hatching, and when that thing was Lorenz, they followed Lorenz (Lorenz, 1935).',
+      'Pavlovian conditioning pairs a cue with an outcome and works at any age; this attaches a newly hatched bird to whatever it first sees, inside a window of hours.',
+      'The fast, lasting attachment of a newly hatched animal to the first moving object it encounters, the classic example of a developmental window.'],
+    learn:'The process by which a newly hatched bird comes to follow the first moving object it sees, described by Konrad Lorenz in greylag geese in 1935 (and by Spalding in chicks decades earlier). It needs no reward, happens within a few hours of hatching and is hard to undo, which made it the textbook example of a critical period in behavior. Unlike conditioning, which works throughout life, it is confined to a narrow window right after hatching.' },
+
+  { id:'amblyopia', answer:'Amblyopia', aliases:['lazy eye'], cat:'vision', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'A large randomized trial by the Pediatric Eye Disease Investigator Group (2002) found that atropine drops in the stronger eye worked about as well as covering it in children under 7.',
+      'It comes from unequal input between the eyes early in life (a turned eye, a large difference in focus, or a clouded lens), so cortex learns to favor the better eye while the weaker eye stays healthy.',
+      'In the lecture it affected about 1 in 70 people, covering the good eye worked best before age 7, and at ages 7 to 12 covering plus drops improved 53% of children versus 25% with glasses alone.',
+      'Cerebral achromatopsia follows damage to a color area in an already developed brain; this follows unequal input between the two eyes in early childhood, and the optics of the weak eye can be normal.',
+      'The condition in which one eye sees poorly even with the right glasses, because the brain came to favor the other eye during development.'],
+    learn:'Reduced vision in one eye that glasses cannot correct, caused by unequal input during the visual critical period (a crossed eye, unequal focus, or a cataract): the brain comes to favor the good eye, as in Hubel and Wiesel\'s eyelid-closure experiments. Treatment forces use of the weak eye by covering or blurring the good one and works best before about age 7, though some teens and adults still improve (Scheiman et al., 2005), and the neuroscientist Susan Barry gained stereo vision at about 48. Unlike blindness from a lesion, the eye itself is healthy.' },
+
+  { id:'absolute_pitch', answer:'Absolute pitch', aliases:['perfect pitch'], cat:'vision', unit:'L13', source:'Lecture 13 (windows in human development)',
+    clues:[
+      'Diana Deutsch and colleagues (2006) found it several times more common among conservatory students who speak a tone language such as Mandarin than among English speakers with the same training.',
+      'It is tested by naming a tone heard alone, or singing a named one, with nothing to compare it to; it is rare in the general population and more common after very early musical training.',
+      'In the lecture, 40% of musicians who began training by age 4 reported having it, against 3% of those who began at age 9 or later (Baharloo et al., 1998).',
+      'Perceptual narrowing is the loss of distinctions a child\'s environment never supplies; this is a rare skill that seems to need training inside an early window to develop at all.',
+      'The ability to name a musical note by ear with no reference tone, far more common in people whose training began very early.'],
+    learn:'The ability to name or produce a musical note with no reference, reported by about 40% of musicians who began training by age 4 but only 3% of those starting at 9 or later (Baharloo et al., 1998), and more common among tone-language speakers (Deutsch et al., 2006). It is a human skill that seems to need experience inside an early window. One small study reported that valproate, which lifts a molecular brake on plasticity, helped adult men learn pitch classes (Gervain et al., 2013), and a study at King\'s College London is pairing psilocybin with a week of training in it.' },
+
+  { id:'ocular_dominance_plasticity', answer:'Ocular dominance plasticity', aliases:['ocular dominance shift','eye-closure plasticity','ocular dominance'], cat:'vision', unit:'L13', source:'Lecture 13 (adult vision plasticity studies in animal models)',
+    clues:[
+      'Hubel and Wiesel scored it on a seven-point scale, counting how many cortical cells preferred each eye, and found that a few weeks of eyelid closure moved the whole distribution only in young kittens.',
+      'The standard test closes one eye for days to weeks; cortical responses and territory then swing toward the open eye, and inhibition from fast-spiking cells sets how much can swing.',
+      'In the lecture, a single low dose of ketamine let adult mouse V1 rewire again and mice with a weak eye regained sharper vision; LSD and ibogaine restored it too (Grieco et al., 2020; Moliner et al., 2023).',
+      'A critical period is the stretch of time when experience counts most; this is the measurable swing of visual cortex toward the open eye, used to test whether that window is open.',
+      'The shift of visual cortex toward the open eye after one eye is closed, the classic animal assay for an open developmental window.'],
+    learn:'The shift of visual cortex toward the open eye when one eye is deprived, measured by Hubel and Wiesel with a seven-point eye-preference scale and still the standard assay for critical-period plasticity. It is large in young animals and small in adults, but a single low dose of ketamine (Grieco et al., 2020), LSD (Moliner et al., 2023) or ibogaine (a 2025 preprint) restored it in adult mice, sometimes with recovery of acuity in the weak eye. The critical period is the window; this is the measurement that shows the window is open.' },
+
+  { id:'pv_interneuron', answer:'Parvalbumin interneuron', aliases:['PV interneuron','PV cell','PV neuron','parvalbumin cell','fast-spiking interneuron','parvalbumin-positive interneuron'], cat:'neuron', unit:'L13', source:'Lecture 13 (adult vision plasticity studies in animal models)',
+    clues:[
+      'Transplanting immature inhibitory cells into an adult mouse\'s visual cortex opened a second eye-closure window once the new cells had matured (Southwell et al., 2010).',
+      'They fire brief spikes at high rates without adapting and target the cell bodies of pyramidal neurons, so they control output rather than single inputs; they are named for a calcium-binding protein.',
+      'In the lecture, a single low dose of ketamine reactivated the eye-closure window in adult mice by weakening inhibition from these cells, through a drop in neuregulin-1 (Grieco et al., 2020).',
+      'A perineuronal net is the matrix coat that forms around them; this is the cell type itself, whose maturing inhibition is thought to help close a critical period.',
+      'The fast-spiking inhibitory cell type, named for a calcium-binding protein, whose growing inhibition acts as a brake on cortical plasticity.'],
+    learn:'The fast-spiking GABA interneuron class named for the calcium-binding protein parvalbumin, which synapses on the somas and axon initial segments of pyramidal cells. Maturation of its inhibition helps open and close critical periods (Fagiolini and Hensch, 2000; Hensch, 2005), and weakening it can reopen them: a single low dose of ketamine reduced neuregulin-1 in these cells, disinhibiting cortex and restoring ocular dominance plasticity in adult mice (Grieco et al., 2020). The perineuronal net that wraps them is a separate brake.' },
+
+  { id:'psychedelic', answer:'Psychedelic', aliases:['hallucinogen','psychotomimetic','entheogen','psychedelic drug'], cat:'drugs', unit:'L13', source:'Lecture 13 (psychedelics)',
+    clues:[
+      'Humphrey Osmond proposed the name in 1957, from Greek roots meaning \'mind manifesting\', after rejecting a different word suggested by Aldous Huxley.',
+      'Most members are built on one of two chemical templates, the indole-containing tryptamines or the simpler phenethylamines, and many newer compounds were synthesized from those templates.',
+      'In the lecture, the definition given was serotonin 2A agonists that can cause hallucinations and profoundly alter perception, cognition, affect, the sense of self and the sense of separation from the world.',
+      'A psychoplastogen is named for the plasticity it produces, even when it produces no altered state at all; this older class is named for the altered state itself.',
+      'The class of drugs that includes LSD, psilocybin, mescaline and DMT, and in the broad sense ketamine and MDMA as well.'],
+    learn:'An umbrella name, coined by Humphrey Osmond in 1957 to mean \'mind manifesting\', for drugs that profoundly alter perception, cognition, affect, the sense of self and the sense of separation from the world. Narrowly it means the serotonin 2A agonists (LSD, psilocybin, mescaline, DMT and newer compounds built on their templates); broadly it also covers drugs such as ketamine and MDMA that act by other routes. Other names carry other theories: hallucinogen, psychotomimetic, entheogen, and lately psychoplastogen for the plasticity-promoting property.' },
+
+  { id:'serotonergic_psychedelic', answer:'Serotonergic psychedelic', aliases:['classic psychedelic','classical psychedelic','serotonergic hallucinogen','classic hallucinogen'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Glennon, Titeler and McKenney (1984) showed that how potent these drugs are in people tracks how tightly they bind one brain receptor, years before that receptor could be imaged in a living person.',
+      'Tolerance to them builds within days and carries over from one member of the group to another, and laboratory animals generally do not self-administer them, unlike most drugs of abuse.',
+      'In the lecture this subgroup\'s four members were LSD, psilocybin, mescaline and DMT, and ketanserin given beforehand blocked psilocybin\'s effects dose-dependently and fully blocked LSD\'s general effects (Vollenweider et al., 1998; Preller et al., 2017).',
+      'Ketamine and MDMA alter experience without needing the serotonin 2A receptor; these need it, and a blocker of that receptor cancels their effects.',
+      'A mind-altering drug whose subjective effects depend on activating serotonin 2A receptors; LSD, psilocybin, mescaline and DMT are the classic examples.'],
+    learn:'A drug whose subjective effects require agonist action at the serotonin 2A receptor. The classical four are LSD, psilocybin, mescaline and DMT, plus newer compounds built on the tryptamine and phenethylamine templates. Necessity was established by pretreating volunteers with the 2A antagonist ketanserin, which blocked psilocybin\'s effects dose-dependently (Vollenweider et al., 1998) and fully blocked LSD\'s (Preller et al., 2017), and receptor occupancy tracks how intense the experience is (Madsen et al., 2019). Nonserotonergic drugs such as ketamine and MDMA alter experience through other targets.' },
+
+  { id:'nonserotonergic_psychedelic', answer:'Nonserotonergic psychedelic', aliases:['non-serotonergic psychedelic','nonclassical psychedelic','non-classic psychedelic'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Ketamine reached the clinic as an anesthetic in 1970 and MDMA was first made at Merck in 1912, long before either was grouped with the drugs they are now compared to.',
+      'Their mechanisms differ from one another: one blocks an NMDA glutamate channel, another reverses serotonin transporters, a third acts at many targets at once, so no single receptor defines the group.',
+      'In the lecture, ketamine, MDMA and ibogaine reopened windows in mice, and a 2026 review argued that reopening critical periods is shared across these drugs but is not always dependent on 5-HT2A binding.',
+      'A serotonergic one is defined by needing the serotonin 2A receptor; this one produces its altered state without it, by blocking glutamate channels or releasing serotonin instead.',
+      'A mind-altering drug grouped with these for its effects, but whose subjective effects do not require the serotonin 2A receptor; ketamine, MDMA and ibogaine are examples.'],
+    learn:'A drug grouped with psychedelics for its mind-altering effects but acting through something other than serotonin 2A agonism: ketamine blocks the NMDA receptor channel, MDMA reverses the serotonin transporter and raises oxytocin, and ibogaine acts at many targets at once. Ketanserin does not abolish their subjective effects the way it abolishes psilocybin\'s and LSD\'s. All three still reopened plasticity windows in mice, and a 2026 review argued that reopening critical periods is shared across psychedelics but not universally dependent on 5-HT2A binding (Wilkinson and Dölen, 2026).' },
+
+  { id:'ht2a', answer:'5-HT2A receptor', aliases:['5-HT2A','5HT2A','serotonin 2A receptor','serotonin 2A','5-HT2AR'], cat:'neuron', unit:'L13', source:'Lecture 13 study guide', lab:'Action_Potential_Explorer.html',
+    clues:[
+      'Kim and colleagues (2020) published its structure with LSD bound in the pocket, and a Toronto trial is testing whether risperidone, which blocks it, cancels psilocybin\'s effects (Husain et al., 2023).',
+      'It is a Gq-coupled receptor, densest on the apical dendrites of layer 5 pyramidal cells, and many copies sit inside the neuron near the Golgi apparatus, where only fat-soluble drugs reach them (Vargas et al., 2023).',
+      'In the lecture, ketanserin given beforehand blocked psilocybin\'s effects dose-dependently and fully blocked LSD\'s, and PET showed psilocybin taking up as much as 72% of it, with stronger experiences at higher uptake.',
+      'TrkB is the growth-factor receptor that LSD and psilocin also bind tightly; this is the serotonin receptor whose blockade removes the subjective effects altogether.',
+      'The serotonin receptor subtype thought to be necessary for the subjective effects of the classic drugs in this class.'],
+    learn:'The serotonin receptor subtype whose activation is thought to be necessary for psychedelic subjective effects. Necessity: ketanserin, given beforehand, blocked psilocybin\'s effects dose-dependently (Vollenweider et al., 1998) and fully blocked LSD\'s general subjective effects (Preller et al., 2017). Dose-response: PET showed occupancies up to 72%, with intensity tracking occupancy (Madsen et al., 2019). It is Gq-coupled and abundant on the apical dendrites of layer 5 pyramidal neurons, with a pool inside the cell near the Golgi that lipophilic drugs, but not serotonin itself, can reach (Vargas et al., 2023).' },
+
+  { id:'ketanserin', answer:'Ketanserin', aliases:[], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Janssen\'s chemists made it around 1980 as compound R 41 468, the first selective blocker of its receptor subtype, and it was marketed in some countries for high blood pressure.',
+      'It occupies the receptor without activating it, so when it is given first there is nowhere for the drug under test to act; in mice it also abolishes the quick sideways movement that these drugs cause.',
+      'In the lecture, pretreating volunteers with it blocked psilocybin\'s effects dose-dependently (Vollenweider et al., 1998) and fully blocked LSD\'s general subjective effects (Preller et al., 2017).',
+      'Receptor occupancy measured with PET shows how much of a receptor a drug takes up; this is the drug given first to keep that receptor from responding at all.',
+      'The 5-HT2A blocker whose ability to prevent psilocybin\'s and LSD\'s effects established that the receptor is necessary for them.'],
+    learn:'A selective serotonin 2A antagonist developed at Janssen around 1980, now the standard tool for testing whether that receptor is required for a drug\'s effects. Pretreatment with it blocked psilocybin\'s subjective effects dose-dependently (Vollenweider et al., 1998) and fully blocked LSD\'s general subjective effects (Preller et al., 2017), the main human evidence that 5-HT2A activation is necessary. On lasting effects the results are mixed: it did not block psilocybin\'s antidepressant-like effects in stressed mice (Hesselgrave et al., 2021) but did block the reopening of a social window (Nardou et al., 2023).' },
+
+  { id:'receptor_occupancy', answer:'Receptor occupancy', aliases:['occupancy','PET occupancy','receptor occupancy measurement'], cat:'methods', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'A. J. Clark\'s work in the 1920s and 1930s tied the size of a drug\'s effect to the fraction of its receptors bound, the idea that this measurement puts numbers on.',
+      'In living people it is estimated with PET: a radiotracer that binds the receptor is given with and without the drug, and the drop in tracer binding gives the percentage.',
+      'In the lecture, PET with a tracer showed psilocybin reaching up to 72% at the serotonin 2A receptor, and the more of the receptor it took up, the stronger the experience (Madsen et al., 2019).',
+      'Ketanserin is the blocker used to show that a receptor is necessary; this is the measurement showing how much of the receptor a drug engages and how that tracks the effect.',
+      'The percentage of a receptor population bound by a drug, usually measured with PET, used to link receptor action to the strength of an effect.'],
+    learn:'The fraction of a receptor population bound by a drug, estimated in living people by comparing a PET radiotracer\'s binding with and without the drug. For psilocybin, [11C]Cimbi-36 PET showed dose-related 5-HT2A occupancies up to 72%, and the intensity of the experience tracked both the receptor measure and blood psilocin levels (Madsen et al., 2019). With ketanserin blockade, this graded relationship is the main human evidence tying that receptor to the subjective effects. Unlike a blocking experiment, it is correlational: it shows graded engagement, not necessity.' },
+
+  { id:'psilocybin', answer:'Psilocybin', aliases:['phosphoryloxydimethyltryptamine'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Albert Hofmann isolated and named it in 1958 from Mexican mushrooms that Valentina and Gordon Wasson had brought to scientific attention.',
+      'It is a prodrug: enzymes strip off its phosphate group to give psilocin, the molecule that actually activates the receptor.',
+      'In the lecture, PET showed it taking up as much as 72% of the serotonin 2A receptor, with stronger experiences at higher uptake (Madsen et al., 2019), and it was the drug in five of the six depression trials shown.',
+      'LSD is the synthetic ergot derivative, active in tiny amounts; this one comes from mushrooms, has to be converted in the body, and is the compound now under FDA review for depression.',
+      'The mushroom-derived compound, converted to psilocin in the body, used in most recent clinical trials of this kind of therapy.'],
+    learn:'A prodrug from mushrooms, isolated and named by Albert Hofmann in 1958, that is dephosphorylated to psilocin, a 5-HT2A agonist. Its subjective effects are blocked by ketanserin (Vollenweider et al., 1998) and their intensity tracks receptor occupancy (Madsen et al., 2019). Reported lasting effects include higher openness up to a year later (MacLean et al., 2011) and reduced hippocampus to default-mode coupling weeks afterward (Siegel et al., 2024). Two phase 3 depression trials were positive, but the largest trials showed the smallest differences from control, so the clinical picture is unsettled.' },
+
+  { id:'lsd', answer:'LSD', aliases:['lysergic acid diethylamide','lysergide'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Albert Hofmann first made it at Sandoz in 1938 while working on ergot alkaloids, and found out what it does five years later when he accidentally absorbed some.',
+      'A crystal structure showed a loop of the receptor closing over it like a lid, which slows its release and helps explain why its effects last so much longer than those of related drugs (Wacker et al., 2017).',
+      'In the lecture, people who had taken it the day before showed about 33% more improvement after practicing a keystroke sequence, although practice itself was no different (Calder et al., 2026).',
+      'Psilocybin comes from mushrooms and has to be converted in the body; this is a synthetic ergot derivative that acts as made and is active in far smaller amounts.',
+      'The synthetic ergot-derived compound, known by a three-letter abbreviation, whose general subjective effects ketanserin fully blocked (Preller et al., 2017).'],
+    learn:'Lysergic acid diethylamide, synthesized by Albert Hofmann at Sandoz in 1938 and found to be psychoactive in 1943. It is a 5-HT2A agonist, and ketanserin fully blocked its general subjective effects (Preller et al., 2017). It is the most studied classic psychedelic for plasticity: it binds TrkB about 1,000 times more tightly than typical antidepressants and restored ocular dominance plasticity in adult mice (Moliner et al., 2023), and the day after taking it people showed about 33% more offline improvement on a motor sequence (Calder et al., 2026). Unlike psilocybin it needs no conversion in the body.' },
+
+  { id:'mescaline', answer:'Mescaline', aliases:['trimethoxyphenethylamine','3,4,5-trimethoxyphenethylamine'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Arthur Heffter isolated it from peyote cactus in 1897 and tested it on himself; Ernst Späth first synthesized it in 1919.',
+      'Chemically it is the simplest of the classic four, a benzene ring carrying three methoxy groups plus a two-carbon amine chain, with no indole, and it is the least potent of them by weight.',
+      'In the lecture it was one of the four classical members of the group and the chemical template on which the phenethylamine family of newer compounds is built.',
+      'DMT is the short-acting tryptamine template; this is the cactus-derived phenethylamine template, and the one that acts least strongly for a given weight.',
+      'The classic serotonergic psychedelic that comes from a cactus, the parent compound of the phenethylamine family.'],
+    learn:'A classic serotonergic psychedelic from peyote and related cacti, isolated by Arthur Heffter in 1897 and synthesized by Ernst Späth in 1919. Chemically it is 3,4,5-trimethoxyphenethylamine, the parent of the phenethylamine psychedelics (the 2C compounds, DOI), whereas psilocybin and DMT are tryptamines and LSD is an ergoline. It is far less potent by weight than the others, but like them its effects depend on 5-HT2A agonism, and its skeleton is one of the two templates from which many newer psychedelics were synthesized.' },
+
+  { id:'dmt', answer:'DMT', aliases:['dimethyltryptamine','N,N-dimethyltryptamine'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Richard Manske first synthesized it in 1931, and Stephen Szára showed in 1956 that it is psychoactive in people; it also occurs in many plants and in trace amounts in mammals.',
+      'Monoamine oxidase destroys it within minutes, so its effects come and go faster than those of any other member of the classic group.',
+      'In the lecture it was one of the four classical members of the group and the chemical template on which the tryptamine family of newer compounds is built.',
+      'Mescaline is the cactus-derived phenethylamine template and acts for hours; this is the tryptamine template, and its effects can be over in minutes.',
+      'The classic serotonergic psychedelic known by a three-letter abbreviation, the simplest tryptamine of the group and the shortest-acting.'],
+    learn:'N,N-dimethyltryptamine, first synthesized by Manske in 1931 and shown to be psychoactive by Szára in 1956. It occurs in many plants and in trace amounts in mammalian tissue, is a 5-HT2A agonist, and is degraded so quickly by monoamine oxidase that its effects are very brief. It is the parent structure of the tryptamine psychedelics, as mescaline is of the phenethylamines. It was one of the three compounds for which Ly et al. (2018) counted increased dendritic spines in cultured cortical neurons, an early piece of the plasticity story.' },
+
+  { id:'ketamine', answer:'Ketamine', aliases:[], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Calvin Stevens synthesized it at Parke-Davis in 1962 as a shorter-acting substitute for phencyclidine, and it became a licensed anesthetic in 1970.',
+      'It blocks the NMDA glutamate receptor channel instead of activating a serotonin receptor, and its S-enantiomer is approved as a nasal spray for treatment-resistant depression.',
+      'In the lecture, a single low dose reactivated the eye-closure window in adult mice and helped mice with a weak eye recover sharper vision, by weakening inhibition from parvalbumin cells (Grieco et al., 2020).',
+      'MDMA floods the brain with serotonin and raises oxytocin; this one blocks a glutamate channel, is used as an anesthetic, and already has an approved form for depression.',
+      'The dissociative anesthetic, nonserotonergic, whose single low dose reopened the visual window in adult mice.'],
+    learn:'A dissociative anesthetic (synthesized 1962, licensed 1970) that blocks the NMDA receptor channel, and the clearest example of a nonserotonergic drug with psychedelic-like effects. A single subanesthetic dose reactivated ocular dominance plasticity in adult mice and helped amblyopic mice recover acuity, by reducing neuregulin-1 in parvalbumin interneurons and so disinhibiting cortex (Grieco et al., 2020); repeated anesthetic doses let microglia strip perineuronal nets (Venturino et al., 2021). Its S-enantiomer, esketamine, has been approved for treatment-resistant depression since 2019.' },
+
+  { id:'mdma', answer:'MDMA', aliases:['methylenedioxymethamphetamine','3,4-methylenedioxymethamphetamine'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Merck chemists made it in 1912 as a step in another synthesis and said nothing about its effects; Alexander Shulgin\'s reports in the late 1970s brought it to the attention of psychotherapists.',
+      'It works mainly by reversing the serotonin transporter so that serotonin pours out of neurons, and it raises oxytocin, which is why it is called an entactogen rather than a hallucinogen.',
+      'In the lecture, its therapy for PTSD was the one an FDA advisory committee voted against in 2024, with a resubmission reported in 2026.',
+      'Ketamine blocks a glutamate channel; this one empties serotonin out of neurons and, in mice, reopened a social reward learning window in a way that depended on oxytocin (Nardou et al., 2019).',
+      'The entactogen known by a four-letter abbreviation, studied as a treatment for PTSD, which acts by releasing serotonin rather than by activating 5-HT2A.'],
+    learn:'3,4-methylenedioxymethamphetamine, first made at Merck in 1912 and brought into psychotherapy in the late 1970s. It reverses monoamine transporters, releasing serotonin (and dopamine and norepinephrine) and raising oxytocin, so it is classed as an entactogen and as a nonserotonergic psychedelic. In mice it reopened the social reward learning critical period in an oxytocin-dependent way (Nardou et al., 2019), the result Nardou et al. (2023) extended to other psychedelics. An FDA advisory committee voted against MDMA-assisted therapy for PTSD in 2024, and a resubmission was reported in 2026.' },
+
+  { id:'ibogaine', answer:'Ibogaine', aliases:['iboga'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'French chemists isolated it in 1901 from the root bark of a West African shrub that is used in Bwiti initiation ceremonies in Gabon.',
+      'It acts at many targets at once (NMDA, sigma, opioid and serotonin sites), and it can lengthen the heart\'s QT interval, so its safety is a serious concern.',
+      'In the lecture, one dose made adult mice sensitive to four days of eye closure again and left perineuronal-net and parvalbumin staining reduced, in a 2025 preprint that is not peer reviewed.',
+      'Ketamine reopened the same visual window by weakening fast-spiking inhibition; this plant alkaloid did so in a preprint, and its trip-free analog tabernanthalog promoted plasticity in rodents.',
+      'The alkaloid from the root bark of a West African shrub, with known cardiac risks, which also reopened the visual window in adult mice.'],
+    learn:'An alkaloid from the root bark of the West African shrub Tabernanthe iboga, isolated in 1901 and used in Bwiti ceremonies; it acts at NMDA, sigma, opioid and serotonin targets and carries real cardiac risk. It is a nonserotonergic psychedelic that still reopened plasticity windows: one dose made adult mice sensitive to brief eye closure again and reduced perineuronal-net and parvalbumin staining (a 2025 preprint, not yet peer reviewed). Its non-hallucinogenic analog tabernanthalog promoted plasticity and reduced alcohol and heroin seeking in rodents (Cameron et al., 2021).' },
+
+  { id:'spinogenesis', answer:'Spinogenesis', aliases:['spine formation','spine growth','new spine formation','dendritic spine formation'], cat:'neuron', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Ly and colleagues (2018) counted it in cultured cortical neurons given LSD, DMT or DOI, the paper that launched the idea of plasticity-promoting psychedelic drugs.',
+      'It is measured by counting the small protrusions along a stretch of dendrite in fixed tissue, or by revisiting the same stretch over days with two-photon imaging; most new ones retract within days.',
+      'In the lecture it was one of two cellular measures of plasticity raised by LSD and psilocybin in animals, shown beside growth of the dendritic arbor (Moliner et al., 2023).',
+      'Growth of the dendritic arbor adds branch length; this adds the small knobs on those branches, each of which receives a single excitatory synapse.',
+      'The appearance of new dendritic spines, a cellular measure of plasticity used in animal studies of these drugs.'],
+    learn:'The formation of new dendritic spines, each the postsynaptic site of (usually) one excitatory synapse, counted in fixed tissue or followed over days with two-photon imaging. It is one of the standard cellular measures of plasticity, alongside growth of the dendritic arbor, synapse number and long-term potentiation. Psychedelics increased it in rodent cortex (Ly et al., 2018, for LSD, DMT and DOI; Moliner et al., 2023, for LSD and psilocybin), and knocking out 5-HT2A in pyramidal-tract neurons abolished psilocybin\'s effect on it (Shao et al., 2025).' },
+
+  { id:'dendritic_arbor', answer:'Dendritic arbor', aliases:['dendritic arborization','dendritic tree','dendritic branching','arborization','dendritic complexity'], cat:'neuron', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'Wilfrid Rall\'s cable models in the 1960s showed that its shape decides how much of a distant synapse\'s signal still reaches the cell body.',
+      'Its extent is quantified by total branch length, by counting branch points, or by Sholl analysis, which counts crossings of circles drawn at set distances from the cell body.',
+      'In the lecture it was the second cellular measure of plasticity on the slide, beside the growth of new spines, and both increased after LSD and psilocybin in animals (Moliner et al., 2023).',
+      'Spinogenesis adds the small knobs where single synapses sit; this is the branching structure those knobs sit on, measured by its length and complexity.',
+      'The branching tree of input processes belonging to one neuron, whose expansion counts as a cellular measure of plasticity.'],
+    learn:'The branching tree of a neuron\'s dendrites, quantified by total length, number of branch points or Sholl analysis. Its extent sets how many inputs a cell can collect and how strongly distant inputs are filtered on the way to the soma (Rall\'s cable theory). Expansion of the arbor is a standard cellular measure of plasticity and increased, along with new dendritic spines, after LSD and psilocybin in rodents (Moliner et al., 2023). Unlike spinogenesis, which counts individual synaptic sites, this measures the structure that carries them.' },
+
+  { id:'trkb', answer:'TrkB', aliases:['TrkB receptor','tropomyosin receptor kinase B','BDNF receptor','NTRK2'], cat:'neuron', unit:'L13', source:'Lecture 13 (how does the plasticity signal start?)', lab:'Action_Potential_Explorer.html',
+    clues:[
+      'Its ligand was purified from pig brain by Barde and Thoenen in 1982, and the receptor itself was identified about a decade later as a member of a tyrosine kinase family.',
+      'Two copies pair up when the growth factor binds and phosphorylate each other, switching on cascades that drive spine growth; common antidepressants bind it too, but weakly (Casarotto et al., 2021).',
+      'In the lecture, LSD and psilocin were reported to bind it about 1,000 times more tightly than other antidepressants do, and in those mice the plasticity did not need 5-HT2A (Moliner et al., 2023), a debated result.',
+      'The 5-HT2A receptor is the serotonin site that starts the subjective effects; this is the growth-factor receptor that some evidence says these drugs bind directly to start the plasticity.',
+      'The receptor that BDNF acts on, a tyrosine kinase whose activation promotes spine growth, and which LSD may bind directly.'],
+    learn:'The receptor tyrosine kinase for BDNF; its activation drives spine growth, synaptic strengthening and the structural plasticity associated with antidepressant action. Moliner et al. (2023) reported that LSD and psilocin bind it about 1,000 times more tightly than typical antidepressants, and that in their mice the plasticity and antidepressant-like effects did not require 5-HT2A. That is debated and conflicts with Shao et al. (2025), who found that knocking out 5-HT2A in medial frontal cortex abolished psilocybin\'s lasting behavioral benefit.' },
+
+  { id:'sv2a', answer:'SV2A', aliases:['synaptic vesicle protein 2A','synaptic vesicle glycoprotein 2A','UCB-J PET'], cat:'neuron', unit:'L13', source:'Lecture 13 (can we see new synapses in people?)', lab:'Action_Potential_Explorer.html',
+    clues:[
+      'It is the binding site of the antiseizure drug levetiracetam, which is how the protein became widely known (Lynch et al., 2004).',
+      'It sits in the membrane of nearly every synaptic vesicle whatever the transmitter, so a radiotracer that binds it labels synapses across the whole brain rather than one transmitter system.',
+      'In the lecture it rose about 9% in the hippocampus of pigs a week after a dose of psilocybin, but the first human study found no significant increase and was stopped early for futility (Johansen et al., 2026).',
+      'Spinogenesis is counted in brain tissue under a microscope; this protein can be imaged with PET in a living person as a stand-in for the number of synapses.',
+      'The synaptic vesicle protein used as a marker of synapse density, measured in tissue or with PET in living people.'],
+    learn:'A protein found in nearly all synaptic vesicles, best known as the target of levetiracetam, now used as a proxy for synapse density: a PET tracer such as [11C]UCB-J estimates it in a living brain. In pigs, one dose of psilocybin raised it in the hippocampus by about 9% a week later (Raval et al., 2021). The first human study found no significant increase a week after a dose and was halted for futility, with an exploratory hint that people dosed in a therapy-like room showed larger increases (Johansen et al., 2026). New synapses in people have not been shown yet.' },
+
+  { id:'head_twitch', answer:'Head-twitch response', aliases:['head twitch','HTR','head-twitch assay'], cat:'methods', unit:'L13', source:'Lecture 13 (the serotonin 2A receptor)',
+    clues:[
+      'Corne and Pickering (1967) proposed this quick mouse movement as a behavioral test that picked out the drugs that cause hallucinations in people.',
+      'It depends on 5-HT2A receptors on cortical pyramidal cells and is absent in mice that lack them, so it serves as a fast readout that the receptor has been activated.',
+      'In the lecture, across 36 compounds how potently a drug produces it in mice correlated with human hallucinogenic potency at r = 0.94 (Halberstadt et al., 2020), so labs use it as a stand-in for the trip.',
+      'A mystical experience is the human self-report measure of the trip; this is the rodent behavioral proxy for it, in an animal that cannot report anything.',
+      'The quick, repeated sideways flick that mice show after a classic drug of this class, used in the lab as a proxy for the trip.'],
+    learn:'A brief, rapid rotational movement of a mouse\'s or rat\'s head after a 5-HT2A agonist, counted by observers or with a magnetometer. Proposed by Corne and Pickering (1967), it is the standard rodent proxy for psychedelic action: potency at producing it correlated with human hallucinogenic potency at r = 0.94 across 36 compounds (Halberstadt et al., 2020), and it is absent in 5-HT2A knockout mice. It is central to the debate over whether the trip is necessary, but it stays a proxy, because a mouse cannot report an experience.' },
+
+  { id:'psychoplastogen', answer:'Psychoplastogen', aliases:['non-hallucinogenic psychoplastogen','trip-free analog','non-hallucinogenic analog'], cat:'drugs', unit:'L13', source:'Lecture 13 (is the trip necessary?)',
+    clues:[
+      'David Olson introduced the word in 2018 for compounds that produce rapid and lasting growth of cortical connections after a single administration.',
+      'The design goal is to keep the structural changes while removing the altered state, usually by redesigning a known molecule so that it no longer produces the rodent behavioral proxy for a trip.',
+      'In the lecture, tabernanthalog, an ibogaine analog that causes no twitch in mice, still promoted plasticity and reduced alcohol and heroin seeking in rodents (Cameron et al., 2021).',
+      'A psychedelic is named for the experience it produces; this name picks a compound out by the plasticity it produces, even when it produces no experience at all.',
+      'A compound that rapidly promotes structural plasticity in cortex, whether or not it causes hallucinations.'],
+    learn:'A term introduced by David Olson (2018) for compounds that produce rapid, lasting growth of cortical connections after a single administration. Classic psychedelics qualify, but the interest is in versions that keep the plasticity without the subjective effects: tabernanthalog, an ibogaine analog that produces no head twitch in mice, promoted plasticity and reduced alcohol and heroin seeking in rodents (Cameron et al., 2021), and a non-hallucinogenic candidate has entered human trials. These are the main evidence on the \'no\' side of the debate over whether the trip is necessary.' },
+
+  { id:'openness', answer:'Openness', aliases:['openness to experience','trait openness'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'It is one of the Big Five traits of the five-factor model, measured with the NEO Personality Inventory, and in adults it normally changes very little over years.',
+      'It covers imagination, aesthetic sensitivity, attention to inner feelings, preference for variety and intellectual curiosity; of the five traits it is the one most related to absorption.',
+      'In the lecture, psilocybin raised it, with the rise still present up to a year later, and the size of the change tracked the intensity of the drug experience (MacLean et al., 2011).',
+      'Neuroticism and the other Big Five traits showed no lasting change in that study; this is the one trait that did.',
+      'The Big Five personality trait, covering imagination and receptivity to new experience, reported to rise after a psilocybin session.'],
+    learn:'One of the Big Five personality traits (imagination, aesthetics, feelings, actions, ideas, values), normally very stable in adulthood. In MacLean et al. (2011), volunteers who had a complete mystical experience on psilocybin showed higher scores that persisted more than a year afterward, while the other four traits showed no lasting change. It is the trait with the most consistent reports of a lasting rise after psychedelic use, though lower neuroticism and higher extraversion have also been reported; in that study the change tracked how intense the experience was. The samples are small and the blind is hard to keep in such sessions, so the size of the effect is uncertain.' },
+
+  { id:'transdiagnostic_efficacy', answer:'Transdiagnostic efficacy', aliases:['transdiagnostic effect','transdiagnostic benefit','transdiagnostic action'], cat:'drugs', unit:'L13', source:'Lecture 13 study guide',
+    clues:[
+      'The reasoning fits the view behind the NIMH Research Domain Criteria project (2010): if diagnostic categories do not carve nature at its joints, a treatment need not respect them either.',
+      'It is the argument for looking for one general mechanism, such as a window of heightened plasticity, instead of a separate disease-specific fix for each condition.',
+      'In the lecture it was the question raised by two figures, psilocybin lowering depression severity (Carhart-Harris et al., 2018) and raising smoking cessation (Johnson et al., 2016).',
+      'A mystical experience is the subjective feature that predicts which patients improve; this is the observation that improvement turns up across unrelated diagnoses in the first place.',
+      'The phrase for these drugs appearing to help across many different psychiatric conditions, which raises the question of what single brain change could explain it.'],
+    learn:'The observation that psychedelics are being tested, with early positive results, across conditions usually treated separately: treatment-resistant depression, substance use disorder, alcohol use disorder, anxiety, PTSD, demoralization and chronic pain. It motivates the search for one general mechanism, such as reopened plasticity or weakened priors, rather than a disease-specific action. The evidence is early and the trials are hard to blind, and the largest depression trials show the smallest differences from control, so the breadth of benefit is best treated as a hypothesis.' },
+
+  { id:'mystical_experience', answer:'Mystical experience', aliases:['mystical-type experience','mystical state','complete mystical experience'], cat:'drugs', unit:'L13', source:'Lecture 13 (is the trip necessary?)',
+    clues:[
+      'Walter Pahnke\'s Good Friday study in 1962 was the first attempt to produce and measure one in a controlled trial; trials today score it with a 30-item questionnaire validated at Johns Hopkins.',
+      'The features that get rated are unity, sacredness, a sense of encountering ultimate reality, deeply felt positive mood, transcendence of time and space, and ineffability.',
+      'In the lecture it was the first piece of evidence on the \'yes\' side of the debate about whether the trip is necessary: it predicts better outcomes in many trials, but only correlationally.',
+      'The mouse twitch is the rodent stand-in for the trip; this is the human self-report measure of it, and its scores predict who improves.',
+      'The profound subjective state, rated with a questionnaire in trials, whose intensity predicts better clinical outcomes.'],
+    learn:'A profound subjective state marked by unity, sacredness, noetic quality, positive mood, transcendence of time and space and ineffability, scored in trials with the 30-item Mystical Experience Questionnaire (Barrett et al., 2015) and traceable to Pahnke\'s 1962 Good Friday study. Its intensity predicts better outcomes in many psychedelic trials and predicted lasting increases in openness (MacLean et al., 2011), the main argument that the subjective effects are needed. The relationship is correlational: the drug produces both, so it cannot show that the state causes the benefit.' },
+
+  { id:'set_and_setting', answer:'Set and setting', aliases:['mindset and surroundings'], cat:'drugs', unit:'L13', source:'Lecture 13 (what factors determine the contents of a psychedelic experience?)',
+    clues:[
+      'Leary, Litwin and Metzner\'s 1963 report on psilocybin given in a supportive environment is the usual source for this pair, and modern trials standardize them with a quiet room, music and prepared guides.',
+      'It is why the same compound in the same person can produce very different states, and why protocols fix the room, the music, the people present and the preparation beforehand.',
+      'In the lecture, the first of the two was defined as mindset, mental state, stress, anxiety, preconceptions, intentions, mood and arousal, and the second as the physical and social environment.',
+      'Receptor occupancy is the pharmacological factor that scales how intense a drug\'s effects are; this pair names the psychological and environmental factors that shape their content.',
+      'The pair of factors, one inside the person and one in the surroundings, held to determine what a drug experience is like.'],
+    learn:'The standard shorthand for the two non-pharmacological determinants of a drug experience: the person\'s mindset, mood, expectations and intentions, and the physical and social environment. Popularized by Leary and colleagues in the early 1960s, it is built into modern trial protocols (preparation sessions, a comfortable room, music, a guide present). One exploratory finding fits it: people dosed in a therapy-like room rather than in the scanner had stronger experiences and larger SV2A increases (Johansen et al., 2026). Receptor occupancy scales intensity; these shape content.' },
+
+  { id:'prior', answer:'Prior', aliases:['top-down prior','perceptual prior','prior expectation','Bayesian prior'], cat:'vision', unit:'L13', source:'Lecture 13 (the acute and long-term effects of psychedelics might be due to their dysregulation of priors)',
+    clues:[
+      'The word comes from Bayes\' theorem, where it names the belief held before the new evidence arrives; Helmholtz\'s \'unconscious inference\' was the same idea applied to perception.',
+      'In predictive processing accounts these travel in the feedback direction, from higher areas to lower ones, while sensory evidence travels forward, and their strength sets how much the evidence can change what is seen.',
+      'In the lecture, the single action of psychedelics general enough to explain effects across all those domains was proposed to be a dysregulation and weakening of these top-down signals.',
+      'Sensory input is the bottom-up signal arriving from the eyes; these are the top-down signals that pick which interpretation of that input you end up seeing.',
+      'A top-down expectation the brain uses to resolve noisy or ambiguous input into a single interpretation.'],
+    learn:'In predictive processing, an expectation the brain brings to sensory input, carried by top-down (feedback) signals, that disambiguates noisy or uncertain evidence into one percept. The lecture\'s framing is that psychedelics weaken and dysregulate them, which could explain both the acute distortions and effects across many diagnoses (compare Carhart-Harris and Friston\'s REBUS account). Binocular rivalry is used to measure their strength: weak ones should produce more mixed percepts, strong ones more stable single-eye percepts.' },
+
+  { id:'mixed_percept', answer:'Mixed percept', aliases:['mixed percept predominance','piecemeal percept','mixed perception'], cat:'vision', unit:'L13', source:'Lecture 13 (priors stabilize monocular percepts in binocular rivalry)',
+    clues:[
+      'Stereoscope studies going back to the 1800s noted that the two eyes\' images often break into patches instead of taking clean turns, and these states are commonest with large or low-contrast displays.',
+      'They are read as a failure of suppression: neither eye\'s signal wins the competition, so what reaches awareness is a patchwork or a blend of the two images.',
+      'In the lecture, weak priors were expected to produce more of them, and each participant\'s baseline rate was related to how they scored the awe and emotion surveys a day after psilocybin.',
+      'Binocular rivalry is the alternation itself, the whole phenomenon; this is one of the states a viewer reports during it, the one in which neither eye\'s image is seen on its own.',
+      'The state during rivalry in which neither eye\'s image is seen alone, reported instead as a patchwork or blend of the two.'],
+    learn:'In binocular rivalry, the state in which neither eye\'s image is fully suppressed, so the viewer reports a patchwork or blend rather than one image alone. Its predominance (the share of time spent in it) is used as an index of how strongly top-down priors resolve the competition: weak priors should mean more of these states. In the lecture\'s own study, participants in a trial of psilocybin therapy for chronic low back pain were tested at baseline and 1 day, 1 week and 1 month after dosing, and each person\'s baseline rate was compared with their awe and emotion ratings the day after.' },
+
+  { id:'erowid', answer:'Erowid', aliases:['Erowid Center','Erowid.org','Erowid archive'], cat:'methods', unit:'L13', source:'Lecture 13 (erowid center)',
+    clues:[
+      'Its two founders publish under the pseudonyms Earth and Fire, and both are coauthors on the instructor\'s 2024 paper that mined the collection (Noah et al., 2024).',
+      'Its reports are unstructured free text labeled only by the substance taken, so quantifying anything in them means first finding the relevant sentences, a job the instructor\'s pipeline gave to large language models.',
+      'In the lecture, this nonprofit\'s public collection has gathered user-submitted reports since 1995 and now holds about 50,000 of them, the data behind the \'Major 12\' and \'Minor 70\' visual effect categories.',
+      'A clinical trial collects ratings on scales chosen in advance; this organization\'s text is naturalistic and written by volunteers afterward, with no control over dose, purity or context.',
+      'The nonprofit whose public archive of about 50,000 user-submitted reports of drug experiences has been used to quantify psychedelic visual effects.'],
+    learn:'A nonprofit that has maintained a public archive of user-submitted reports of experiences with psychoactive substances since 1995, now about 50,000 of them. Noah, Shen, Erowid, Erowid and Silver (2024) used large language models to pull out sentences describing visual effects and clustered them into a taxonomy: the \'Major 12\' (colors, fractals, patterns, tracers, distorted faces) and the \'Minor 70\' (tunnels, entities, melting, mandalas), many of them rarely studied. Unlike a clinical trial, the reports are naturalistic and self-selected, with no control over dose, purity or context.' },
+
+  { id:'functional_unblinding', answer:'Functional unblinding', aliases:['unblinding','broken blind','loss of blinding'], cat:'methods', unit:'L13', source:'Lecture 13 (do psychedelics treat depression?)',
+    clues:[
+      'Rabkin and colleagues (1986) asked patients and doctors in an antidepressant trial to guess who was on drug and found they guessed far better than chance, which is why trials now check the blind.',
+      'It biases a trial from both ends: participants who know what they got may report more improvement, and raters who can guess may score them more favorably.',
+      'In the lecture, all 13 participants who received psilocybin and were asked guessed correctly (Rucker et al., 2026), and the FDA\'s July 2026 guidance warns that it can bias patients, therapists and raters.',
+      'A sham condition is the design meant to keep everyone guessing; this is what has happened when the drug\'s own obvious effects tell them anyway.',
+      'What happens when a treatment\'s unmistakable effects reveal who is in which group, so the trial is no longer really blind.'],
+    learn:'The failure of blinding that happens when a treatment\'s own effects make group assignment obvious, a particular problem for psychedelic trials: in Rucker et al. (2026) all 13 participants asked while on psilocybin guessed correctly. It can inflate apparent benefit through expectancy in participants and biased scoring by raters, and the FDA\'s July 2026 guidance warns about it explicitly. Countermeasures such as active controls (niacin, or a very small dose of the drug itself) and independent raters help but do not work fully.' },
 
   /* ---------------------------- LECTURE 14 ---------------------------- */
   { id:'polysomnography', answer:'Polysomnography', aliases:['PSG','polysomnogram','sleep study','overnight sleep study'], cat:'methods', unit:'L14', source:'Lecture 14 study guide',
